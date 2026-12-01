@@ -1,90 +1,56 @@
 # CleanCSV — Messy CSV Cleaner
 
-**CleanCSV turns chaotic student and campus CSV exports—with mixed/ambiguous dates (`03/04/2026`), inconsistent `+91` phone numbers, spelling variations, blank rows, and duplicates—into verified, deduplicated CSVs with a cell-by-cell audit report and live Twist rule support.**
+CleanCSV turns messy student, attendance, and registration CSVs—with mixed or ambiguous dates (`03/04/2026`), inconsistent `+91` phone numbers, name typos, blank rows, and duplicates—into verified CSVs with a cell-by-cell audit report.
 
----
+![CleanCSV Home & Upload Dropzone](docs/assets/home-upload.png)
 
-## Architecture
+## What It Does
+
+- **Dates & Ambiguity Flags:** Standardizes mixed dates to ISO-8601 (`YYYY-MM-DD`), infers `DMY` vs `MDY` from column clues, and flags dual-valid dates like `03/04/2026` in an explicit warning banner.
+- **Phone Normalization:** Converts `+91`, `0091`, leading `0`, spaced, and bare 10-digit numbers to `+91-XXXXXXXXXX` while preserving international codes and flagging invalid lengths.
+- **Name & Duplicate Cleanup:** Merges spelling variations (`Raahul` → `Rahul`, `Mohd` → `Mohammed`, `Nair` → `Nayar`), keeps distinct lookalike names separate (`Aman` vs `Amit`), drops blank rows, and backfills missing cells across duplicates.
+- **Live Twist Rules:** Applies optional natural-language rules (e.g., expanding `CSE`/`CompSci` or dropping invalid-phone rows) via Gemini 4 with deterministic offline fallback.
+- **Full Audit Report:** Logs every mutation (`row`, `column`, `before`, `after`, `reason`) and exports both the cleaned CSV and JSON report in one click.
+
+![CleanCSV Cleaning Report & Diff](docs/assets/cleaning-report.jpg)
+
+## How It Works
 
 ```mermaid
-flowchart TD
-    U["User or Judge Input (CSV Upload, Raw Text, or Seed Preset + Optional Twist Rule)"] --> P["Orchestrator (src/pipeline.py)"]
-    P --> S1["Stage 1: Delimiter Sniff, Row Indexing, and Blank Row Removal"]
-    S1 --> S2["Stage 2: Dynamic Semantic Column Profiler and DMY/MDY Endianness Detector"]
-    S2 --> S3["Stage 3: Deterministic Normalizers (Dates, Ambiguity Check, +91 Phones, Emails)"]
-    S3 --> S4["Stage 4: Phonetic and Edit-Distance Candidate Blocking Index"]
-    S4 --> R{"USE_MOCK or Cache Match?"}
-    R -- "Yes (Seed or Hash Hit)" --> MC["Mock Cache Store (data/mock_responses.json)"]
-    R -- "No (Live or Unseen CSV)" --> G1["Primary Model: gemini-4-hydrogen (Prompts from prompts/prompts.yaml)"]
-    G1 -- "Timeout or 429 Error" --> G2["Fallback Model: gemini-3.5-flash-lite"]
-    G2 -- "Offline or Failure" --> DF["Local Deterministic Phonetic and Twist Fallback"]
-    G1 -- "Structured JSON" --> V["Stage 5: Pydantic v2 Guardrails (src/schemas.py LLMResolutionPlan)"]
-    G2 -- "Structured JSON" --> V
-    MC --> OUT
-    DF --> S6
-    V --> S6["Stage 6: Name Canonicalization, Twist Patching, and Composite Deduplication"]
-    S6 --> OUT["CleanCsvResponse (Cleaned CSV, Cell-Level ChangeReport, AmbiguityWarnings, Metrics)"]
-    OUT --> UI["Single-Screen FastAPI Web UI and Downloadable CSV / Audit JSON"]
+flowchart LR
+    A["CSV Upload / Paste"] --> B["Parse & Profile Columns"]
+    B --> C["Clean Dates, Phones & Names"]
+    C --> D["Gemini 4 / Local Fallback"]
+    D --> E["Deduplicate & Audit Report"]
 ```
 
----
+For the full 6-stage pipeline and model routing details, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Key Architectural Highlights
+## Quickstart
 
-- **Hybrid Accuracy (Rules for Math, Gemini 4 for Judgment):** Deterministic parsers handle dates, `+91`/international phones, emails, blank lines, and composite deduplication without hallucination; `gemini-4-hydrogen` (via `google-genai` Interactions API + `LLMResolutionPlan` JSON Schema) resolves ambiguous name-typo clusters and arbitrary live sprint Twist instructions.
-- **Dynamic Unseen-Column Profiling:** Works on arbitrary judge CSVs with unseen column headers (`Learner`, `Tel_No`, `Joined`, `Track`) and automatically detects `,`, `;`, `\t`, or `|` delimiters plus UTF-8 BOMs.
-- **Column-Wide DMY/MDY Inference & Ambiguity Guardrails:** Scans unambiguous clues (e.g., `24/03/2026` vs `03/24/2005`) to disambiguate `03/04/2026`, flags every dual-valid date in `AmbiguityWarning`, and preserves impossible dates like `31/02/2026` (`INVALID_VALUE_FLAGGED`).
-- **Lookalike Name Protection:** Phonetic + consonant-skeleton blocking merges true typos (`Raahul` -> `Rahul`, `Mohd` -> `Mohammed`) while keeping distinct people (`Aman Gupta` vs `Amit Gupta`, `Rohan Patel` vs `Sohan Patel`) separate.
-- **60fps CleanCSV Workspace:** Self-contained FastAPI + HTML/JS UI (`src/static/index.html`) featuring Light/Dark themes, SVG quality donuts, Before-vs-After issue bars, live Twist Studio, and 1-click CSV/Audit JSON export.
-
----
-
-## Evaluation Benchmark
-
-Executed against `eval/golden_dataset.json` via `python -m eval.run_eval` (`DETERMINISTIC_FALLBACK` mode, zero mock cache shortcuts):
-
-| Metric | Observed Result |
-|---|---|
-| **Overall Pass Rate** | **20 / 20 (100.00%)** |
-| **Standard Cases** | 6 / 6 |
-| **Edge Cases** | 9 / 9 |
-| **Adversarial & Twist Cases** | 5 / 5 |
-| **p50 Latency** | 3.98 ms |
-| **p95 Latency** | 7.38 ms |
-| **Est. Tokens (Offline Engine)** | 0 |
-
----
-
-## 3-Step Local Quickstart
-
-1. **Install dependencies:**
-   ```powershell
-   pip install -r requirements.txt
-   ```
-2. **Configure environment (optional for live Gemini 4 calls; offline mock/fallback works out of the box):**
-   ```powershell
-   copy .env.example .env
-   ```
-3. **Run the CleanCSV server and open `http://127.0.0.1:8000`:**
-   ```powershell
-   python -m uvicorn src.app:app --reload
-   ```
-
-Run the automated 18-case benchmark anytime:
 ```powershell
-python -m eval.run_eval
+pip install -r requirements.txt
+copy .env.example .env
+python -m uvicorn src.app:app --reload
 ```
 
----
+Open **http://127.0.0.1:8000** in your browser. (`USE_MOCK=true` works offline out of the box; set `USE_MOCK=false` and add `GEMINI_API_KEY` in `.env` for live Gemini 4 calls.)
 
-## Project Structure
+## Benchmark
 
-- [docs/PLAN.md](docs/PLAN.md) — Scope cut-line, user flow, and fallback kill-switches
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Detailed system design and model routing rationale
-- [src/schemas.py](src/schemas.py) — Single-source-of-truth Pydantic v2 contracts
-- [src/config.py](src/config.py) — Centralized environment, model IDs, and thresholds
+Verified via `python -m eval.run_eval` (`DETERMINISTIC_FALLBACK`, zero mock shortcuts):
+
+| Check | Result |
+|---|---|
+| **Golden Eval Suite** | **20 / 20 (100.00%)** (`6` standard, `9` edge, `5` adversarial) |
+| **p50 Latency** | `4.58 ms` |
+| **p95 Latency** | `7.73 ms` |
+| **Offline Tokens** | `0` |
+
+## Project Files
+
+- [src/app.py](src/app.py) & [src/static/index.html](src/static/index.html) — FastAPI server and single-page UI
 - [src/pipeline.py](src/pipeline.py) — 6-stage hybrid cleaning and audit engine
-- [src/app.py](src/app.py) — FastAPI server + [src/static/index.html](src/static/index.html) 60fps UI
-- [prompts/prompts.yaml](prompts/prompts.yaml) — Versioned prompts and few-shot examples
-- [eval/golden_dataset.json](eval/golden_dataset.json) & [eval/run_eval.py](eval/run_eval.py) — Automated eval suite
-- [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — 3-minute live judge walkthrough
+- [src/schemas.py](src/schemas.py) & [src/config.py](src/config.py) — Pydantic v2 contracts and settings
+- [prompts/prompts.yaml](prompts/prompts.yaml) — Versioned Gemini system prompt and few-shot examples
+- [docs/PLAN.md](docs/PLAN.md) & [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — Scope plan and 3-minute live demo guide
