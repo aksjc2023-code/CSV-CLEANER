@@ -407,6 +407,21 @@ def _infer_date_order_for_column(
     return policy.ambiguous_date_tie_breaker
 
 
+def _header_matches(header_lower: str, hints: tuple[str, ...]) -> bool:
+    """Match header hint keywords on whole token or phrase boundaries."""
+    word_list = re.findall(r"[a-z0-9]+", header_lower)
+    tokens = set(word_list)
+    normalized_phrase = " ".join(word_list)
+    for hint in hints:
+        hint_parts = re.findall(r"[a-z0-9]+", hint.lower())
+        if len(hint_parts) == 1:
+            if hint_parts[0] in tokens:
+                return True
+        elif " ".join(hint_parts) in normalized_phrase:
+            return True
+    return False
+
+
 def _classify_column(
     header: str,
     values: list[str],
@@ -424,13 +439,13 @@ def _classify_column(
     date_ratio = sum(1 for v in samples if _looks_like_date(v)) / total
     numeric_ratio = sum(1 for v in samples if NUMERIC_VALUE_REGEX.match(v)) / total
 
-    has_email_hint = any(tok in h_lower for tok in EMAIL_HEADER_HINTS)
-    has_phone_hint = any(tok in h_lower for tok in PHONE_HEADER_HINTS)
-    has_date_hint = any(tok in h_lower for tok in DATE_HEADER_HINTS)
-    has_id_hint = any(tok == h_lower or tok in h_lower.split("_") or tok in h_lower for tok in ID_HEADER_HINTS)
-    has_non_person_hint = any(tok in h_lower for tok in NON_PERSON_NAME_HINTS)
-    has_person_hint = (not has_non_person_hint) and any(
-        tok in h_lower for tok in PERSON_NAME_HEADER_HINTS
+    has_email_hint = _header_matches(h_lower, EMAIL_HEADER_HINTS)
+    has_phone_hint = _header_matches(h_lower, PHONE_HEADER_HINTS)
+    has_date_hint = _header_matches(h_lower, DATE_HEADER_HINTS)
+    has_id_hint = _header_matches(h_lower, ID_HEADER_HINTS)
+    has_non_person_hint = _header_matches(h_lower, NON_PERSON_NAME_HINTS)
+    has_person_hint = (not has_non_person_hint) and _header_matches(
+        h_lower, PERSON_NAME_HEADER_HINTS
     )
 
     semantic_type = ColumnSemanticType.FREE_TEXT
@@ -449,7 +464,7 @@ def _classify_column(
     elif non_empty:
         unique_ratio = len({v.lower() for v in non_empty}) / len(non_empty)
         avg_words = sum(len(v.split()) for v in non_empty) / len(non_empty)
-        if unique_ratio <= 0.65 and avg_words <= 3.0:
+        if has_non_person_hint or (unique_ratio <= 0.65 and avg_words <= 3.0):
             semantic_type = ColumnSemanticType.CATEGORY
         elif avg_words <= 3.0 and all(
             re.match(r"^[A-Za-z][A-Za-z .'\-]+$", v) for v in samples
@@ -691,6 +706,10 @@ def _normalize_phone_cell(
         national = digits[len(default_cc_digits):]
         if len(national) == 10 and (national[0] in "6789" or default_cc_digits != "91"):
             formatted = _format_phone(policy.default_country_code, national, policy.phone_format)
+    elif len(digits) == len(default_cc_digits) + 11 and digits.startswith(default_cc_digits + "0"):
+        national = digits[len(default_cc_digits) + 1:]
+        if len(national) == 10 and (national[0] in "6789" or default_cc_digits != "91"):
+            formatted = _format_phone(policy.default_country_code, national, policy.phone_format)
     elif stripped_plus and 10 <= len(digits) <= 15:
         cc = digits[:1] if digits.startswith("1") and len(digits) == 11 else digits[:-10]
         local = digits[len(cc):]
@@ -854,7 +873,7 @@ def _are_names_cluster_compatible(name_a: str, name_b: str) -> bool:
             continue
         if max(len(ta), len(tb)) <= 5 and _consonant_skeleton(ta) != _consonant_skeleton(tb):
             return False
-        if SequenceMatcher(None, ta, tb).ratio() < 0.72:
+        if max(SequenceMatcher(None, ta, tb).ratio(), SequenceMatcher(None, pa, pb).ratio()) < 0.72:
             return False
     return True
 

@@ -21,10 +21,11 @@ build/
 # Node / Frontend
 node_modules/
 
-# OS / Editor / Logs
+# OS / Editor / Local Artifacts
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+exports/
 *.log
 *.tmp

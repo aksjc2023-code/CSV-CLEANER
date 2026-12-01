@@ -1,0 +1,331 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "std_01_mixed_dates_and_phones",
+      "category": "standard",
+      "description": "Normalizes mixed DMY/ISO/named dates and +91/0/bare 10-digit Indian phone formats.",
+      "request": {
+        "raw_csv": "Name,Phone,Joined_Date\nRahul Verma,+91 98765-43210,24/03/2026\nPriya Nair,09876511223,2026-03-18\nKaran Mehta,9123456780,3rd Apr 2026\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 3,
+        "required_change_types": ["DATE_NORMALIZED", "PHONE_NORMALIZED"],
+        "must_contain_substrings_in_csv": ["+91-9876543210", "+91-9876511223", "+91-9123456780", "2026-03-24", "2026-03-18", "2026-04-03"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Phone", "expected_value": "+91-9876543210"},
+          {"row_index": 2, "column_name": "Joined_Date", "expected_value": "2026-04-03"}
+        ]
+      }
+    },
+    {
+      "case_id": "std_02_duplicates_backfill",
+      "category": "standard",
+      "description": "Merges post-normalization duplicate rows and backfills missing Email and Team fields.",
+      "request": {
+        "raw_csv": "Student Name,Mobile,Email,Team\nAarav Shah,9820112233,aarav@college.edu,\nAarav Shah,+91 98201-12233,,AlphaCoders\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "min_duplicates_removed": 1,
+        "required_change_types": ["DUPLICATE_ROW_REMOVED", "DUPLICATE_FIELD_BACKFILLED"],
+        "must_contain_substrings_in_csv": ["aarav@college.edu", "AlphaCoders"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Email", "expected_value": "aarav@college.edu"},
+          {"row_index": 0, "column_name": "Team", "expected_value": "AlphaCoders"}
+        ]
+      }
+    },
+    {
+      "case_id": "std_03_name_typo_and_abbrev",
+      "category": "standard",
+      "description": "Canonicalizes doubled-letter typos (Raahul) and Mohd -> Mohammed abbreviation.",
+      "request": {
+        "raw_csv": "Student Name,Mobile,City\nRaahul Sharma,9876543210,Delhi\nRahul Sharma,+919876543210,Delhi\nMohd Aman,9123456780,Noida\nMohammed Aman,91 9123456780,Noida\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "min_duplicates_removed": 2,
+        "required_change_types": ["NAME_SPELLING_CANONICALIZED", "DUPLICATE_ROW_REMOVED"],
+        "must_contain_substrings_in_csv": ["Rahul Sharma", "Mohammed Aman"],
+        "must_not_contain_substrings_in_csv": ["Raahul Sharma", "Mohd Aman"]
+      }
+    },
+    {
+      "case_id": "std_04_email_and_whitespace",
+      "category": "standard",
+      "description": "Lowercases uppercase emails and collapses extra whitespace in names and free-text cells.",
+      "request": {
+        "raw_csv": "Student Name,Email,Club\n  sneha   iyer  ,  SNEHA.IYER@CAMPUS.EDU ,  Robotics   Club \n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "required_change_types": ["NAME_CASE_WHITESPACE_FIXED", "EMAIL_NORMALIZED", "WHITESPACE_TRIMMED"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Student Name", "expected_value": "Sneha Iyer"},
+          {"row_index": 0, "column_name": "Email", "expected_value": "sneha.iyer@campus.edu"},
+          {"row_index": 0, "column_name": "Club", "expected_value": "Robotics Club"}
+        ]
+      }
+    },
+    {
+      "case_id": "std_05_policy_e164_upper",
+      "category": "standard",
+      "description": "Honors explicit E164 phone format and UPPER name casing policy overrides.",
+      "request": {
+        "raw_csv": "Student Name,Mobile\npriya verma,9876511223\n",
+        "policy": {
+          "phone_format": "E164",
+          "name_case": "UPPER"
+        },
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Student Name", "expected_value": "PRIYA VERMA"},
+          {"row_index": 0, "column_name": "Mobile", "expected_value": "+919876511223"}
+        ]
+      }
+    },
+    {
+      "case_id": "std_06_dedup_flag_only",
+      "category": "standard",
+      "description": "FLAG_ONLY deduplication strategy keeps all rows and flags duplicates cleanly.",
+      "request": {
+        "raw_csv": "Student Name,Mobile\nRiya Sen,9811122334\nRiya Sen,+91 98111-22334\n",
+        "policy": {
+          "dedup_strategy": "FLAG_ONLY"
+        },
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "required_change_types": ["INVALID_VALUE_FLAGGED"]
+      }
+    },
+    {
+      "case_id": "edge_01_ambiguous_date_dmy_infer",
+      "category": "edge_case",
+      "description": "Infers DMY from 24/03/2026 and resolves 03/04/2026 to 2026-04-03 with ambiguity warning.",
+      "request": {
+        "raw_csv": "Student Name,Registration Date\nAarav,24/03/2026\nDiya,03/04/2026\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "min_ambiguous_dates_resolved": 1,
+        "required_change_types": ["AMBIGUOUS_DATE_RESOLVED"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Registration Date", "expected_value": "2026-03-24"},
+          {"row_index": 1, "column_name": "Registration Date", "expected_value": "2026-04-03"}
+        ]
+      }
+    },
+    {
+      "case_id": "edge_02_ambiguous_date_mdy_infer",
+      "category": "edge_case",
+      "description": "Infers MDY from 03/24/2005 and 04/19/2005 and resolves 03/04/2005 to 2005-03-04.",
+      "request": {
+        "raw_csv": "Candidate,DOB\nAnanya,03/24/2005\nDevika,03/04/2005\nVikram,04/19/2005\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 3,
+        "min_ambiguous_dates_resolved": 1,
+        "required_change_types": ["AMBIGUOUS_DATE_RESOLVED"],
+        "expected_cells": [
+          {"row_index": 1, "column_name": "DOB", "expected_value": "2005-03-04"}
+        ]
+      }
+    },
+    {
+      "case_id": "edge_03_ambiguous_date_tie_breaker",
+      "category": "edge_case",
+      "description": "Resolves all-ambiguous slash dates via DMY tie-breaker and warns on every ambiguous row.",
+      "request": {
+        "raw_csv": "Name,Session_Date\nKabir,03/04/2026\nMeera,05/06/2026\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "min_ambiguous_dates_resolved": 2,
+        "must_contain_substrings_in_csv": ["2026-04-03", "2026-06-05"]
+      }
+    },
+    {
+      "case_id": "edge_04_distinct_lookalike_names",
+      "category": "edge_case",
+      "description": "Protects distinct people with lookalike names (Aman vs Amit Gupta, Rohan vs Sohan Patel).",
+      "request": {
+        "raw_csv": "Student Name,Mobile\nAman Gupta,9811122334\nAmit Gupta,9811122335\nRohan Patel,9822233445\nSohan Patel,9822233446\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 4,
+        "must_contain_substrings_in_csv": ["Aman Gupta", "Amit Gupta", "Rohan Patel", "Sohan Patel"]
+      }
+    },
+    {
+      "case_id": "edge_05_multiple_blank_rows",
+      "category": "edge_case",
+      "description": "Drops empty lines, whitespace-only rows, and comma-only rows accurately.",
+      "request": {
+        "raw_csv": "Name,Mobile\nNeha,9876543210\n,\n   ,   \n\nRohan,9876543211\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "min_blank_rows_removed": 3,
+        "required_change_types": ["BLANK_ROW_REMOVED"]
+      }
+    },
+    {
+      "case_id": "edge_06_international_plus1_phone",
+      "category": "edge_case",
+      "description": "Preserves +1 US country code alongside Indian +91 numbers without overwriting prefix.",
+      "request": {
+        "raw_csv": "Candidate,WhatsApp\nDevika,+1 (415) 555-0199\nVikram,09811223344\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "must_contain_substrings_in_csv": ["+1-4155550199", "+91-9811223344"]
+      }
+    },
+    {
+      "case_id": "edge_07_bom_semicolon_unseen_headers",
+      "category": "edge_case",
+      "description": "Handles UTF-8 BOM, semicolon delimiter, and unseen header names dynamically.",
+      "request": {
+        "raw_csv": "\ufeffLearner;Tel_No;Joined;Track\n  kiran  rao ;9876501234;03/04/2026;CSE\nKiraan Rao;+91 98765-01234;2026-04-03;CSE\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "min_duplicates_removed": 1,
+        "must_contain_substrings_in_csv": ["+91-9876501234", "2026-04-03", "CSE"]
+      }
+    },
+    {
+      "case_id": "adv_01_impossible_calendar_date",
+      "category": "adversarial",
+      "description": "Preserves impossible calendar date 31/02/2026 and logs INVALID_VALUE_FLAGGED.",
+      "request": {
+        "raw_csv": "Resident,Applied On\nMeera Krishnan,31/02/2026\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "required_change_types": ["INVALID_VALUE_FLAGGED"],
+        "must_contain_substrings_in_csv": ["31/02/2026"]
+      }
+    },
+    {
+      "case_id": "adv_02_invalid_short_and_alpha_phones",
+      "category": "adversarial",
+      "description": "Flags short numeric and non-phone strings without corrupting values or merging rows.",
+      "request": {
+        "raw_csv": "Student Name,Mobile\nNeha Singh,98765\nArjun Das,not-a-phone\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "required_change_types": ["INVALID_VALUE_FLAGGED"],
+        "must_contain_substrings_in_csv": ["98765", "not-a-phone"]
+      }
+    },
+    {
+      "case_id": "adv_03_quoted_commas_and_ragged_rows",
+      "category": "adversarial",
+      "description": "Handles quoted fields containing commas and short ragged rows without column shift.",
+      "request": {
+        "raw_csv": "Student Name,Location,Mobile\n\"Sharma, Rahul\",\"Block A, Room 12\",9876543210\nPriya Verma,\"Hostel 2, Wing B\"\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Location", "expected_value": "Block A, Room 12"},
+          {"row_index": 0, "column_name": "Mobile", "expected_value": "+91-9876543210"},
+          {"row_index": 1, "column_name": "Mobile", "expected_value": ""}
+        ]
+      }
+    },
+    {
+      "case_id": "adv_04_live_twist_branch_and_drop_invalid",
+      "category": "adversarial",
+      "description": "Applies live Twist rule to expand Branch codes and drop rows with invalid phones.",
+      "request": {
+        "raw_csv": "Student Name,Mobile,Branch\nRahul Sharma,9876543210,CSE\nPriya Verma,+91 9876511223,CompSci\nNeha Singh,98765,ECE\n",
+        "policy": {
+          "custom_twist_instruction": "Normalize Branch codes (CSE/CS/CompSci -> Computer Science) and drop rows with invalid phone numbers."
+        },
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 2,
+        "required_change_types": ["TWIST_RULE_APPLIED"],
+        "must_contain_substrings_in_csv": ["Computer Science"],
+        "must_not_contain_substrings_in_csv": ["Neha Singh", "98765,"]
+      }
+    },
+    {
+      "case_id": "adv_05_header_only_with_blank_line",
+      "category": "adversarial",
+      "description": "Gracefully handles a header-only CSV containing a single blank line.",
+      "request": {
+        "raw_csv": "Name,Phone,Date\n,,\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 0,
+        "min_blank_rows_removed": 1,
+        "required_change_types": ["BLANK_ROW_REMOVED"]
+      }
+    },
+    {
+      "case_id": "edge_08_country_code_with_trunk_zero_and_dotted_dates",
+      "category": "edge_case",
+      "description": "Normalizes +91 0-trunk and 0091 phones, dotted 2-digit-year dates, and preserves distinct people sharing a phone.",
+      "request": {
+        "raw_csv": "Student Name,Mobile,DOB\nAarav Kumar,+91 09876543210,03.04.26\nPriya Singh,0091 9876543211,24.03.2026\nRohan Das,+91 9876543212,2026/04/03\nMeera Nair,+91 9876543212,2026-04-03\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 4,
+        "min_ambiguous_dates_resolved": 1,
+        "must_contain_substrings_in_csv": ["+91-9876543210", "+91-9876543211", "2026-04-03", "2026-03-24", "Rohan Das", "Meera Nair"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Mobile", "expected_value": "+91-9876543210"},
+          {"row_index": 0, "column_name": "DOB", "expected_value": "2026-04-03"}
+        ]
+      }
+    },
+    {
+      "case_id": "edge_09_hostel_column_not_phone_and_nair_nayar",
+      "category": "edge_case",
+      "description": "Ensures Hostel is not matched by 'tel' phone hint, merges Sneha Nair/Nayar, and uppercases Hostel & Roll_Number via Twist.",
+      "request": {
+        "raw_csv": "Full_Name,Contact No.,Session_Date,Roll_Number,Hostel\nSneha Nair,09845098450,05/06/2026,bt24ece042,gargi\nSneha Nayar,+919845098450,05/06/2026,,Gargi\n",
+        "policy": {
+          "custom_twist_instruction": "Convert Hostel values to uppercase and standardize Roll_Number prefixes to uppercase."
+        },
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 1,
+        "min_duplicates_removed": 1,
+        "required_change_types": ["NAME_SPELLING_CANONICALIZED", "DUPLICATE_ROW_REMOVED", "TWIST_RULE_APPLIED"],
+        "expected_cells": [
+          {"row_index": 0, "column_name": "Roll_Number", "expected_value": "BT24ECE042"},
+          {"row_index": 0, "column_name": "Hostel", "expected_value": "GARGI"}
+        ]
+      }
+    }
+  ]
+}

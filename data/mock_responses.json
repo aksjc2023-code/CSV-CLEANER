@@ -1,0 +1,4343 @@
+{
+  "version": "1.0.0",
+  "responses_by_scenario": {
+    "hackathon_registrations": {
+      "request_id": "req_c070500b1b4d",
+      "scenario_id": "hackathon_registrations",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Student Name",
+        "Mobile",
+        "Registration Date",
+        "Email",
+        "Branch",
+        "Team"
+      ],
+      "cleaned_rows": [
+        {
+          "Student Name": "Rahul Sharma",
+          "Mobile": "+91-9876543210",
+          "Registration Date": "2026-03-24",
+          "Email": "rahul.sharma@college.edu",
+          "Branch": "CSE",
+          "Team": "ByteBuilders"
+        },
+        {
+          "Student Name": "Priya Verma",
+          "Mobile": "+91-9876511223",
+          "Registration Date": "2026-04-03",
+          "Email": "priya.verma@campus.in",
+          "Branch": "ECE",
+          "Team": "SparkOps"
+        },
+        {
+          "Student Name": "Mohammed Aman",
+          "Mobile": "+91-9123456780",
+          "Registration Date": "2026-04-03",
+          "Email": "aman.m@college.edu",
+          "Branch": "CompSci",
+          "Team": "CodeCraft"
+        },
+        {
+          "Student Name": "Aman Gupta",
+          "Mobile": "+91-9811122334",
+          "Registration Date": "April 2",
+          "Email": "2026",
+          "Branch": "aman.gupta@college.edu",
+          "Team": "IT DataNinjas"
+        },
+        {
+          "Student Name": "Amit Gupta",
+          "Mobile": "+91-9811122335",
+          "Registration Date": "2026-04-02",
+          "Email": "amit.gupta@college.edu",
+          "Branch": "IT",
+          "Team": "CloudCrew"
+        },
+        {
+          "Student Name": "Neha Singh",
+          "Mobile": "98765",
+          "Registration Date": "2026-03-21",
+          "Email": "neha.singh@college.edu",
+          "Branch": "ECE",
+          "Team": "InvalidPhoneTeam"
+        }
+      ],
+      "cleaned_csv": "Student Name,Mobile,Registration Date,Email,Branch,Team\nRahul Sharma,+91-9876543210,2026-03-24,rahul.sharma@college.edu,CSE,ByteBuilders\nPriya Verma,+91-9876511223,2026-04-03,priya.verma@campus.in,ECE,SparkOps\nMohammed Aman,+91-9123456780,2026-04-03,aman.m@college.edu,CompSci,CodeCraft\nAman Gupta,+91-9811122334,April 2,2026,aman.gupta@college.edu,IT DataNinjas\nAmit Gupta,+91-9811122335,2026-04-02,amit.gupta@college.edu,IT,CloudCrew\nNeha Singh,98765,2026-03-21,neha.singh@college.edu,ECE,InvalidPhoneTeam\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 7,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98765-43210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "24/03/2026",
+          "after_value": "2026-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 2,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "RAHUL.SHARMA@COLLEGE.EDU",
+          "after_value": "rahul.sharma@college.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "Student Name",
+          "change_type": "NAME_CASE_WHITESPACE_FIXED",
+          "before_value": "  rahul   sharma ",
+          "after_value": "Rahul Sharma",
+          "reason": "Collapsed spacing and applied TITLE case.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9876543210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09876511223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "18-03-2026",
+          "after_value": "2026-03-18",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 6,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "(+91) 98765 11223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 6,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "3rd Apr 2026",
+          "after_value": "2026-04-03",
+          "reason": "Normalized named-month date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 6,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "PRIYA.VERMA@CAMPUS.IN",
+          "after_value": "priya.verma@campus.in",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 8,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 9,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0016",
+          "source_row_number": 10,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122334",
+          "after_value": "+91-9811122334",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0017",
+          "source_row_number": 10,
+          "column_name": "Registration Date",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "April 2",
+          "after_value": "April 2",
+          "reason": "Unrecognized date string preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0018",
+          "source_row_number": 10,
+          "column_name": "Email",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": " 2026",
+          "after_value": "2026",
+          "reason": "Malformed email address preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0019",
+          "source_row_number": 11,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122335",
+          "after_value": "+91-9811122335",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0020",
+          "source_row_number": 12,
+          "column_name": "Mobile",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "98765",
+          "after_value": "98765",
+          "reason": "Invalid phone digit count (5 digits); preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0021",
+          "source_row_number": 2,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Raahul Sharma",
+          "after_value": "Rahul Sharma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0022",
+          "source_row_number": 5,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Priyaa Verma",
+          "after_value": "Priya Verma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0023",
+          "source_row_number": 8,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Mohd Aman",
+          "after_value": "Mohammed Aman",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0024",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Rahul Sharma, +91-9876543210, 2026-03-24, rahul.sharma@college.edu, CS, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0025",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Priya Verma, +91-9876511223, 2026-03-18, priya.verma@campus.in, ECE, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 6.",
+          "confidence": "HIGH",
+          "matched_source_row": 6
+        },
+        {
+          "change_id": "CHG-0026",
+          "source_row_number": 9,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Mohammed Aman, +91-9123456780, 2026-04-03, , CSE, CodeCraft",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 8.",
+          "confidence": "HIGH",
+          "matched_source_row": 8
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Student Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "Raahul Sharma",
+            "rahul   sharma",
+            "Priyaa Verma",
+            "Priya Verma",
+            "Mohd Aman"
+          ]
+        },
+        {
+          "column_name": "Mobile",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "+91 98765-43210",
+            "9876543210",
+            "09876511223",
+            "(+91) 98765 11223",
+            "91 9123456780"
+          ]
+        },
+        {
+          "column_name": "Registration Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 9,
+          "sample_values": [
+            "24/03/2026",
+            "2026-03-24",
+            "18-03-2026",
+            "3rd Apr 2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 8,
+          "sample_values": [
+            "RAHUL.SHARMA@COLLEGE.EDU",
+            "rahul.sharma@college.edu",
+            "priya.verma@campus.in",
+            "PRIYA.VERMA@CAMPUS.IN",
+            "aman.m@college.edu"
+          ]
+        },
+        {
+          "column_name": "Branch",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "CSE",
+            "CS",
+            "ECE",
+            "ECE",
+            "CompSci"
+          ]
+        },
+        {
+          "column_name": "Team",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 7,
+          "sample_values": [
+            "ByteBuilders",
+            "SparkOps",
+            "CodeCraft",
+            "CodeCraft",
+            "IT DataNinjas"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 11,
+        "cleaned_row_count": 6,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 3,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 8,
+        "names_canonicalized": 4,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 3,
+        "total_changes": 26,
+        "latency_ms": 32.57,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "club_attendance_sheet": {
+      "request_id": "req_97fd46559d62",
+      "scenario_id": "club_attendance_sheet",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Full_Name",
+        "Contact No.",
+        "Session_Date",
+        "Roll_Number",
+        "Hostel"
+      ],
+      "cleaned_rows": [
+        {
+          "Full_Name": "Arav Patel",
+          "Contact No.": "+91-9820112233",
+          "Session_Date": "2026-04-03",
+          "Roll_Number": "bt24cse011",
+          "Hostel": "aryabhatta"
+        },
+        {
+          "Full_Name": "Sneha Nair",
+          "Contact No.": "+91-9845098450",
+          "Session_Date": "2026-06-05",
+          "Roll_Number": "bt24ece042",
+          "Hostel": "gargi"
+        },
+        {
+          "Full_Name": "Rohan Kulkarni",
+          "Contact No.": "+91-9765432109",
+          "Session_Date": "2026-03-02",
+          "Roll_Number": "bt24me019",
+          "Hostel": "cv raman"
+        }
+      ],
+      "cleaned_csv": "Full_Name,Contact No.,Session_Date,Roll_Number,Hostel\nArav Patel,+91-9820112233,2026-04-03,bt24cse011,aryabhatta\nSneha Nair,+91-9845098450,2026-06-05,bt24ece042,gargi\nRohan Kulkarni,+91-9765432109,2026-03-02,bt24me019,cv raman\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9820112233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98201-12233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 5,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 6,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 7,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9765432109",
+          "after_value": "+91-9765432109",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "02/03/2026",
+          "after_value": "2026-03-02",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-02-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 2,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Aarav Patel",
+          "after_value": "Arav Patel",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 6,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Sneha Nayar",
+          "after_value": "Sneha Nair",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Arav Patel, +91-9820112233, 2026-04-03, BT24CSE011, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 6,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Sneha Nair, +91-9845098450, 2026-06-05, , Gargi",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 5.",
+          "confidence": "HIGH",
+          "matched_source_row": 5
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "raw_value": "02/03/2026",
+          "resolved_value": "2026-03-02",
+          "alternative_interpretations": [
+            "2026-02-03"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Full_Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "Aarav Patel",
+            "Arav Patel",
+            "Sneha Nair",
+            "Sneha Nayar",
+            "Rohan Kulkarni"
+          ]
+        },
+        {
+          "column_name": "Contact No.",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "9820112233",
+            "+91 98201-12233",
+            "09845098450",
+            "+919845098450",
+            "91 9765432109"
+          ]
+        },
+        {
+          "column_name": "Session_Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 5,
+          "sample_values": [
+            "03/04/2026",
+            "03/04/2026",
+            "05/06/2026",
+            "05/06/2026",
+            "02/03/2026"
+          ]
+        },
+        {
+          "column_name": "Roll_Number",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "bt24cse011",
+            "BT24CSE011",
+            "bt24ece042",
+            "bt24me019"
+          ]
+        },
+        {
+          "column_name": "Hostel",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "aryabhatta",
+            "gargi",
+            "Gargi",
+            "cv raman"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 1,
+        "duplicate_rows_removed": 2,
+        "dates_normalized": 5,
+        "ambiguous_dates_resolved": 5,
+        "phones_normalized": 5,
+        "names_canonicalized": 2,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 0,
+        "total_changes": 15,
+        "latency_ms": 4.78,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "placement_drive_contacts": {
+      "request_id": "req_f665cc3ea552",
+      "scenario_id": "placement_drive_contacts",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Candidate",
+        "WhatsApp",
+        "DOB",
+        "College_Email",
+        "CGPA",
+        "Department"
+      ],
+      "cleaned_rows": [
+        {
+          "Candidate": "Ananya Iyar",
+          "WhatsApp": "+91-9900112233",
+          "DOB": "2005-03-24",
+          "College_Email": "ananya.iyer@campus.edu",
+          "CGPA": "8.9",
+          "Department": "CS"
+        },
+        {
+          "Candidate": "Devika Menon",
+          "WhatsApp": "+1-4155550199",
+          "DOB": "2005-03-04",
+          "College_Email": "devika.menon@campus.edu",
+          "CGPA": "9.2",
+          "Department": "IT"
+        },
+        {
+          "Candidate": "Vikram Joshi",
+          "WhatsApp": "+91-9811223344",
+          "DOB": "2005-04-19",
+          "College_Email": "vikram.joshi@campus.edu",
+          "CGPA": "8.4",
+          "Department": "ECE"
+        }
+      ],
+      "cleaned_csv": "Candidate,WhatsApp,DOB,College_Email,CGPA,Department\nAnanya Iyar,+91-9900112233,2005-03-24,ananya.iyer@campus.edu,8.9,CS\nDevika Menon,+1-4155550199,2005-03-04,devika.menon@campus.edu,9.2,IT\nVikram Joshi,+91-9811223344,2005-04-19,vikram.joshi@campus.edu,8.4,ECE\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 2,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "ANANYA.IYER@CAMPUS.EDU",
+          "after_value": "ananya.iyer@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+1 (415) 555-0199",
+          "after_value": "+1-4155550199",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2005",
+          "after_value": "2005-03-04",
+          "reason": "Ambiguous date resolved via Inferred column order MDY (tie-breaker DMY); alternative 2005-04-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09811223344",
+          "after_value": "+91-9811223344",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "04/19/2005",
+          "after_value": "2005-04-19",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 5,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "VIKRAM.JOSHI@CAMPUS.EDU",
+          "after_value": "vikram.joshi@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 3,
+          "column_name": "Candidate",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Ananya Iyer",
+          "after_value": "Ananya Iyar",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Ananya Iyar, +91-9900112233, 2005-03-24, ananya.iyer@campus.edu, , CSE",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "raw_value": "03/04/2005",
+          "resolved_value": "2005-03-04",
+          "alternative_interpretations": [
+            "2005-04-03"
+          ],
+          "resolution_basis": "Inferred column order MDY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Candidate",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Ananya Iyar",
+            "Ananya Iyer",
+            "Devika Menon",
+            "Vikram Joshi"
+          ]
+        },
+        {
+          "column_name": "WhatsApp",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "+91 9900112233",
+            "9900112233",
+            "+1 (415) 555-0199",
+            "09811223344"
+          ]
+        },
+        {
+          "column_name": "DOB",
+          "semantic_type": "DATE",
+          "inferred_date_order": "MDY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "03/24/2005",
+            "03/24/2005",
+            "03/04/2005",
+            "04/19/2005"
+          ]
+        },
+        {
+          "column_name": "College_Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "ANANYA.IYER@CAMPUS.EDU",
+            "ananya.iyer@campus.edu",
+            "devika.menon@campus.edu",
+            "VIKRAM.JOSHI@CAMPUS.EDU"
+          ]
+        },
+        {
+          "column_name": "CGPA",
+          "semantic_type": "NUMERIC",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "8.9",
+            "9.2",
+            "8.4"
+          ]
+        },
+        {
+          "column_name": "Department",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "CS",
+            "CSE",
+            "IT",
+            "ECE"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 4,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 0,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 0,
+        "total_changes": 12,
+        "latency_ms": 4.69,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "hostel_mess_messy_export": {
+      "request_id": "req_e9792a099583",
+      "scenario_id": "hostel_mess_messy_export",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Resident",
+        "Phone Number",
+        "Applied On",
+        "Room",
+        "Status"
+      ],
+      "cleaned_rows": [
+        {
+          "Resident": "Karan Malhotra",
+          "Phone Number": "+91-9988776655",
+          "Applied On": "2026-03-14",
+          "Room": "H4-208",
+          "Status": "Approved"
+        },
+        {
+          "Resident": "Meera Krishnan",
+          "Phone Number": "+91-9871234560",
+          "Applied On": "31/02/2026",
+          "Room": "H2-104",
+          "Status": "Pending Review"
+        },
+        {
+          "Resident": "Siddharth Rao",
+          "Phone Number": "+91-9871234561",
+          "Applied On": "2026-04-03",
+          "Room": "H1-312",
+          "Status": "Pending Review"
+        }
+      ],
+      "cleaned_csv": "Resident,Phone Number,Applied On,Room,Status\nKaran Malhotra,+91-9988776655,2026-03-14,H4-208,Approved\nMeera Krishnan,+91-9871234560,31/02/2026,H2-104,Pending Review\nSiddharth Rao,+91-9871234561,2026-04-03,H1-312,Pending Review\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ,   ,   ,   ,   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09988776655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Applied On",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "14/03/2026",
+          "after_value": "2026-03-14",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 5,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91-99887 76655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 6,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9871234560",
+          "after_value": "+91-9871234560",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 6,
+          "column_name": "Applied On",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "31/02/2026",
+          "after_value": "31/02/2026",
+          "reason": "Impossible calendar date preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 7,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9871234561",
+          "after_value": "+91-9871234561",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 2,
+          "column_name": "Resident",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Karaan Malhotra",
+          "after_value": "Karan Malhotra",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Karan Malhotra, +91-9988776655, 2026-03-14, H4-208, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Resident",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Karaan Malhotra",
+            "Karan Malhotra",
+            "Meera Krishnan",
+            "Siddharth Rao"
+          ]
+        },
+        {
+          "column_name": "Phone Number",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "09988776655",
+            "+91-99887 76655",
+            "9871234560",
+            "+91 9871234561"
+          ]
+        },
+        {
+          "column_name": "Applied On",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "14/03/2026",
+            "2026-03-14",
+            "31/02/2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Room",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "H4-208",
+            "H4-208",
+            "H2-104",
+            "H1-312"
+          ]
+        },
+        {
+          "column_name": "Status",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "Approved",
+            "Pending Review",
+            "Pending Review"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 2,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 1,
+        "total_changes": 11,
+        "latency_ms": 3.32,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    }
+  },
+  "responses_by_hash": {
+    "86f23a6d493c5b76b03bcdea91ba90901c573d9d428444571e556210d29c4581": {
+      "request_id": "req_c070500b1b4d",
+      "scenario_id": "hackathon_registrations",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Student Name",
+        "Mobile",
+        "Registration Date",
+        "Email",
+        "Branch",
+        "Team"
+      ],
+      "cleaned_rows": [
+        {
+          "Student Name": "Rahul Sharma",
+          "Mobile": "+91-9876543210",
+          "Registration Date": "2026-03-24",
+          "Email": "rahul.sharma@college.edu",
+          "Branch": "CSE",
+          "Team": "ByteBuilders"
+        },
+        {
+          "Student Name": "Priya Verma",
+          "Mobile": "+91-9876511223",
+          "Registration Date": "2026-04-03",
+          "Email": "priya.verma@campus.in",
+          "Branch": "ECE",
+          "Team": "SparkOps"
+        },
+        {
+          "Student Name": "Mohammed Aman",
+          "Mobile": "+91-9123456780",
+          "Registration Date": "2026-04-03",
+          "Email": "aman.m@college.edu",
+          "Branch": "CompSci",
+          "Team": "CodeCraft"
+        },
+        {
+          "Student Name": "Aman Gupta",
+          "Mobile": "+91-9811122334",
+          "Registration Date": "April 2",
+          "Email": "2026",
+          "Branch": "aman.gupta@college.edu",
+          "Team": "IT DataNinjas"
+        },
+        {
+          "Student Name": "Amit Gupta",
+          "Mobile": "+91-9811122335",
+          "Registration Date": "2026-04-02",
+          "Email": "amit.gupta@college.edu",
+          "Branch": "IT",
+          "Team": "CloudCrew"
+        },
+        {
+          "Student Name": "Neha Singh",
+          "Mobile": "98765",
+          "Registration Date": "2026-03-21",
+          "Email": "neha.singh@college.edu",
+          "Branch": "ECE",
+          "Team": "InvalidPhoneTeam"
+        }
+      ],
+      "cleaned_csv": "Student Name,Mobile,Registration Date,Email,Branch,Team\nRahul Sharma,+91-9876543210,2026-03-24,rahul.sharma@college.edu,CSE,ByteBuilders\nPriya Verma,+91-9876511223,2026-04-03,priya.verma@campus.in,ECE,SparkOps\nMohammed Aman,+91-9123456780,2026-04-03,aman.m@college.edu,CompSci,CodeCraft\nAman Gupta,+91-9811122334,April 2,2026,aman.gupta@college.edu,IT DataNinjas\nAmit Gupta,+91-9811122335,2026-04-02,amit.gupta@college.edu,IT,CloudCrew\nNeha Singh,98765,2026-03-21,neha.singh@college.edu,ECE,InvalidPhoneTeam\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 7,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98765-43210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "24/03/2026",
+          "after_value": "2026-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 2,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "RAHUL.SHARMA@COLLEGE.EDU",
+          "after_value": "rahul.sharma@college.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "Student Name",
+          "change_type": "NAME_CASE_WHITESPACE_FIXED",
+          "before_value": "  rahul   sharma ",
+          "after_value": "Rahul Sharma",
+          "reason": "Collapsed spacing and applied TITLE case.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9876543210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09876511223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "18-03-2026",
+          "after_value": "2026-03-18",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 6,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "(+91) 98765 11223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 6,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "3rd Apr 2026",
+          "after_value": "2026-04-03",
+          "reason": "Normalized named-month date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 6,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "PRIYA.VERMA@CAMPUS.IN",
+          "after_value": "priya.verma@campus.in",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 8,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 9,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0016",
+          "source_row_number": 10,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122334",
+          "after_value": "+91-9811122334",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0017",
+          "source_row_number": 10,
+          "column_name": "Registration Date",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "April 2",
+          "after_value": "April 2",
+          "reason": "Unrecognized date string preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0018",
+          "source_row_number": 10,
+          "column_name": "Email",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": " 2026",
+          "after_value": "2026",
+          "reason": "Malformed email address preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0019",
+          "source_row_number": 11,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122335",
+          "after_value": "+91-9811122335",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0020",
+          "source_row_number": 12,
+          "column_name": "Mobile",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "98765",
+          "after_value": "98765",
+          "reason": "Invalid phone digit count (5 digits); preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0021",
+          "source_row_number": 2,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Raahul Sharma",
+          "after_value": "Rahul Sharma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0022",
+          "source_row_number": 5,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Priyaa Verma",
+          "after_value": "Priya Verma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0023",
+          "source_row_number": 8,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Mohd Aman",
+          "after_value": "Mohammed Aman",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0024",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Rahul Sharma, +91-9876543210, 2026-03-24, rahul.sharma@college.edu, CS, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0025",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Priya Verma, +91-9876511223, 2026-03-18, priya.verma@campus.in, ECE, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 6.",
+          "confidence": "HIGH",
+          "matched_source_row": 6
+        },
+        {
+          "change_id": "CHG-0026",
+          "source_row_number": 9,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Mohammed Aman, +91-9123456780, 2026-04-03, , CSE, CodeCraft",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 8.",
+          "confidence": "HIGH",
+          "matched_source_row": 8
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Student Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "Raahul Sharma",
+            "rahul   sharma",
+            "Priyaa Verma",
+            "Priya Verma",
+            "Mohd Aman"
+          ]
+        },
+        {
+          "column_name": "Mobile",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "+91 98765-43210",
+            "9876543210",
+            "09876511223",
+            "(+91) 98765 11223",
+            "91 9123456780"
+          ]
+        },
+        {
+          "column_name": "Registration Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 9,
+          "sample_values": [
+            "24/03/2026",
+            "2026-03-24",
+            "18-03-2026",
+            "3rd Apr 2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 8,
+          "sample_values": [
+            "RAHUL.SHARMA@COLLEGE.EDU",
+            "rahul.sharma@college.edu",
+            "priya.verma@campus.in",
+            "PRIYA.VERMA@CAMPUS.IN",
+            "aman.m@college.edu"
+          ]
+        },
+        {
+          "column_name": "Branch",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "CSE",
+            "CS",
+            "ECE",
+            "ECE",
+            "CompSci"
+          ]
+        },
+        {
+          "column_name": "Team",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 7,
+          "sample_values": [
+            "ByteBuilders",
+            "SparkOps",
+            "CodeCraft",
+            "CodeCraft",
+            "IT DataNinjas"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 11,
+        "cleaned_row_count": 6,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 3,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 8,
+        "names_canonicalized": 4,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 3,
+        "total_changes": 26,
+        "latency_ms": 32.57,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "24a4d14c4a90dd2b396a7fabefc4aaf8c98baccfafcb7a03af70af041a5a9404": {
+      "request_id": "req_8c96829bc9a1",
+      "scenario_id": "hackathon_registrations",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Student Name",
+        "Mobile",
+        "Registration Date",
+        "Email",
+        "Branch",
+        "Team"
+      ],
+      "cleaned_rows": [
+        {
+          "Student Name": "Rahul Sharma",
+          "Mobile": "+91-9876543210",
+          "Registration Date": "2026-03-24",
+          "Email": "rahul.sharma@college.edu",
+          "Branch": "Computer Science",
+          "Team": "ByteBuilders"
+        },
+        {
+          "Student Name": "Priya Verma",
+          "Mobile": "+91-9876511223",
+          "Registration Date": "2026-04-03",
+          "Email": "priya.verma@campus.in",
+          "Branch": "Electronics",
+          "Team": "SparkOps"
+        },
+        {
+          "Student Name": "Mohammed Aman",
+          "Mobile": "+91-9123456780",
+          "Registration Date": "2026-04-03",
+          "Email": "aman.m@college.edu",
+          "Branch": "Computer Science",
+          "Team": "CodeCraft"
+        },
+        {
+          "Student Name": "Aman Gupta",
+          "Mobile": "+91-9811122334",
+          "Registration Date": "April 2",
+          "Email": "2026",
+          "Branch": "aman.gupta@college.edu",
+          "Team": "IT DataNinjas"
+        },
+        {
+          "Student Name": "Amit Gupta",
+          "Mobile": "+91-9811122335",
+          "Registration Date": "2026-04-02",
+          "Email": "amit.gupta@college.edu",
+          "Branch": "Information Technology",
+          "Team": "CloudCrew"
+        }
+      ],
+      "cleaned_csv": "Student Name,Mobile,Registration Date,Email,Branch,Team\nRahul Sharma,+91-9876543210,2026-03-24,rahul.sharma@college.edu,Computer Science,ByteBuilders\nPriya Verma,+91-9876511223,2026-04-03,priya.verma@campus.in,Electronics,SparkOps\nMohammed Aman,+91-9123456780,2026-04-03,aman.m@college.edu,Computer Science,CodeCraft\nAman Gupta,+91-9811122334,April 2,2026,aman.gupta@college.edu,IT DataNinjas\nAmit Gupta,+91-9811122335,2026-04-02,amit.gupta@college.edu,Information Technology,CloudCrew\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 7,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98765-43210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "24/03/2026",
+          "after_value": "2026-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 2,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "RAHUL.SHARMA@COLLEGE.EDU",
+          "after_value": "rahul.sharma@college.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "Student Name",
+          "change_type": "NAME_CASE_WHITESPACE_FIXED",
+          "before_value": "  rahul   sharma ",
+          "after_value": "Rahul Sharma",
+          "reason": "Collapsed spacing and applied TITLE case.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9876543210",
+          "after_value": "+91-9876543210",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09876511223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "18-03-2026",
+          "after_value": "2026-03-18",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 6,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "(+91) 98765 11223",
+          "after_value": "+91-9876511223",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 6,
+          "column_name": "Registration Date",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "3rd Apr 2026",
+          "after_value": "2026-04-03",
+          "reason": "Normalized named-month date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 6,
+          "column_name": "Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "PRIYA.VERMA@CAMPUS.IN",
+          "after_value": "priya.verma@campus.in",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 8,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 9,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919123456780",
+          "after_value": "+91-9123456780",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0016",
+          "source_row_number": 10,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122334",
+          "after_value": "+91-9811122334",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0017",
+          "source_row_number": 10,
+          "column_name": "Registration Date",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "April 2",
+          "after_value": "April 2",
+          "reason": "Unrecognized date string preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0018",
+          "source_row_number": 10,
+          "column_name": "Email",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": " 2026",
+          "after_value": "2026",
+          "reason": "Malformed email address preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0019",
+          "source_row_number": 11,
+          "column_name": "Mobile",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9811122335",
+          "after_value": "+91-9811122335",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0020",
+          "source_row_number": 12,
+          "column_name": "Mobile",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "98765",
+          "after_value": "98765",
+          "reason": "Invalid phone digit count (5 digits); preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0021",
+          "source_row_number": 2,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Raahul Sharma",
+          "after_value": "Rahul Sharma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0022",
+          "source_row_number": 5,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Priyaa Verma",
+          "after_value": "Priya Verma",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0023",
+          "source_row_number": 8,
+          "column_name": "Student Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Mohd Aman",
+          "after_value": "Mohammed Aman",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0024",
+          "source_row_number": 12,
+          "column_name": "__ROW__",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "[ROW]",
+          "after_value": "[REMOVED]",
+          "reason": "Twist rule dropped row with invalid phone number.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0025",
+          "source_row_number": 2,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CSE",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Branch alias 'CSE' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0026",
+          "source_row_number": 4,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CS",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Branch alias 'CS' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0027",
+          "source_row_number": 5,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "ECE",
+          "after_value": "Electronics",
+          "reason": "Twist rule standardized Branch alias 'ECE' to 'Electronics'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0028",
+          "source_row_number": 6,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "ECE",
+          "after_value": "Electronics",
+          "reason": "Twist rule standardized Branch alias 'ECE' to 'Electronics'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0029",
+          "source_row_number": 8,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CompSci",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Branch alias 'CompSci' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0030",
+          "source_row_number": 9,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CSE",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Branch alias 'CSE' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0031",
+          "source_row_number": 11,
+          "column_name": "Branch",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "IT",
+          "after_value": "Information Technology",
+          "reason": "Twist rule standardized Branch alias 'IT' to 'Information Technology'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0032",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Rahul Sharma, +91-9876543210, 2026-03-24, rahul.sharma@college.edu, Computer Science, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0033",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Priya Verma, +91-9876511223, 2026-03-18, priya.verma@campus.in, Electronics, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 6.",
+          "confidence": "HIGH",
+          "matched_source_row": 6
+        },
+        {
+          "change_id": "CHG-0034",
+          "source_row_number": 9,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Mohammed Aman, +91-9123456780, 2026-04-03, , Computer Science, CodeCraft",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 8.",
+          "confidence": "HIGH",
+          "matched_source_row": 8
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 8,
+          "column_name": "Registration Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Student Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "Raahul Sharma",
+            "rahul   sharma",
+            "Priyaa Verma",
+            "Priya Verma",
+            "Mohd Aman"
+          ]
+        },
+        {
+          "column_name": "Mobile",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "+91 98765-43210",
+            "9876543210",
+            "09876511223",
+            "(+91) 98765 11223",
+            "91 9123456780"
+          ]
+        },
+        {
+          "column_name": "Registration Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 9,
+          "sample_values": [
+            "24/03/2026",
+            "2026-03-24",
+            "18-03-2026",
+            "3rd Apr 2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 8,
+          "sample_values": [
+            "RAHUL.SHARMA@COLLEGE.EDU",
+            "rahul.sharma@college.edu",
+            "priya.verma@campus.in",
+            "PRIYA.VERMA@CAMPUS.IN",
+            "aman.m@college.edu"
+          ]
+        },
+        {
+          "column_name": "Branch",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 9,
+          "sample_values": [
+            "CSE",
+            "CS",
+            "ECE",
+            "ECE",
+            "CompSci"
+          ]
+        },
+        {
+          "column_name": "Team",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 7,
+          "sample_values": [
+            "ByteBuilders",
+            "SparkOps",
+            "CodeCraft",
+            "CodeCraft",
+            "IT DataNinjas"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 11,
+        "cleaned_row_count": 5,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 3,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 8,
+        "names_canonicalized": 4,
+        "twist_actions_applied": 8,
+        "invalid_values_flagged": 3,
+        "total_changes": 34,
+        "latency_ms": 12.1,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": "Normalize Branch codes (CSE/CS/CompSci -> Computer Science, ECE -> Electronics) and drop rows with invalid phone numbers."
+      }
+    },
+    "06fdc7b7a1459c2db927b1fa4b6490418c9ac7a91c7bc02a28b92f4845f06565": {
+      "request_id": "req_97fd46559d62",
+      "scenario_id": "club_attendance_sheet",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Full_Name",
+        "Contact No.",
+        "Session_Date",
+        "Roll_Number",
+        "Hostel"
+      ],
+      "cleaned_rows": [
+        {
+          "Full_Name": "Arav Patel",
+          "Contact No.": "+91-9820112233",
+          "Session_Date": "2026-04-03",
+          "Roll_Number": "bt24cse011",
+          "Hostel": "aryabhatta"
+        },
+        {
+          "Full_Name": "Sneha Nair",
+          "Contact No.": "+91-9845098450",
+          "Session_Date": "2026-06-05",
+          "Roll_Number": "bt24ece042",
+          "Hostel": "gargi"
+        },
+        {
+          "Full_Name": "Rohan Kulkarni",
+          "Contact No.": "+91-9765432109",
+          "Session_Date": "2026-03-02",
+          "Roll_Number": "bt24me019",
+          "Hostel": "cv raman"
+        }
+      ],
+      "cleaned_csv": "Full_Name,Contact No.,Session_Date,Roll_Number,Hostel\nArav Patel,+91-9820112233,2026-04-03,bt24cse011,aryabhatta\nSneha Nair,+91-9845098450,2026-06-05,bt24ece042,gargi\nRohan Kulkarni,+91-9765432109,2026-03-02,bt24me019,cv raman\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9820112233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98201-12233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 5,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 6,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 7,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9765432109",
+          "after_value": "+91-9765432109",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "02/03/2026",
+          "after_value": "2026-03-02",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-02-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 2,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Aarav Patel",
+          "after_value": "Arav Patel",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 6,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Sneha Nayar",
+          "after_value": "Sneha Nair",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Arav Patel, +91-9820112233, 2026-04-03, BT24CSE011, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 6,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Sneha Nair, +91-9845098450, 2026-06-05, , Gargi",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 5.",
+          "confidence": "HIGH",
+          "matched_source_row": 5
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "raw_value": "02/03/2026",
+          "resolved_value": "2026-03-02",
+          "alternative_interpretations": [
+            "2026-02-03"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Full_Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "Aarav Patel",
+            "Arav Patel",
+            "Sneha Nair",
+            "Sneha Nayar",
+            "Rohan Kulkarni"
+          ]
+        },
+        {
+          "column_name": "Contact No.",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "9820112233",
+            "+91 98201-12233",
+            "09845098450",
+            "+919845098450",
+            "91 9765432109"
+          ]
+        },
+        {
+          "column_name": "Session_Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 5,
+          "sample_values": [
+            "03/04/2026",
+            "03/04/2026",
+            "05/06/2026",
+            "05/06/2026",
+            "02/03/2026"
+          ]
+        },
+        {
+          "column_name": "Roll_Number",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "bt24cse011",
+            "BT24CSE011",
+            "bt24ece042",
+            "bt24me019"
+          ]
+        },
+        {
+          "column_name": "Hostel",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "aryabhatta",
+            "gargi",
+            "Gargi",
+            "cv raman"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 1,
+        "duplicate_rows_removed": 2,
+        "dates_normalized": 5,
+        "ambiguous_dates_resolved": 5,
+        "phones_normalized": 5,
+        "names_canonicalized": 2,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 0,
+        "total_changes": 15,
+        "latency_ms": 4.78,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "b49fd37708ff1d7745d9027d0fe9d47f6300d1b863fd91a360aa24debf3b94c5": {
+      "request_id": "req_8075c3248ee8",
+      "scenario_id": "club_attendance_sheet",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Full_Name",
+        "Contact No.",
+        "Session_Date",
+        "Roll_Number",
+        "Hostel"
+      ],
+      "cleaned_rows": [
+        {
+          "Full_Name": "Arav Patel",
+          "Contact No.": "+91-9820112233",
+          "Session_Date": "2026-04-03",
+          "Roll_Number": "BT24CSE011",
+          "Hostel": "ARYABHATTA"
+        },
+        {
+          "Full_Name": "Sneha Nair",
+          "Contact No.": "+91-9845098450",
+          "Session_Date": "2026-06-05",
+          "Roll_Number": "BT24ECE042",
+          "Hostel": "GARGI"
+        },
+        {
+          "Full_Name": "Rohan Kulkarni",
+          "Contact No.": "+91-9765432109",
+          "Session_Date": "2026-03-02",
+          "Roll_Number": "BT24ME019",
+          "Hostel": "CV RAMAN"
+        }
+      ],
+      "cleaned_csv": "Full_Name,Contact No.,Session_Date,Roll_Number,Hostel\nArav Patel,+91-9820112233,2026-04-03,BT24CSE011,ARYABHATTA\nSneha Nair,+91-9845098450,2026-06-05,BT24ECE042,GARGI\nRohan Kulkarni,+91-9765432109,2026-03-02,BT24ME019,CV RAMAN\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": ",,,,",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9820112233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 98201-12233",
+          "after_value": "+91-9820112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 5,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 6,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+919845098450",
+          "after_value": "+91-9845098450",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "05/06/2026",
+          "after_value": "2026-06-05",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-05-06.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 7,
+          "column_name": "Contact No.",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "91 9765432109",
+          "after_value": "+91-9765432109",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "02/03/2026",
+          "after_value": "2026-03-02",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-02-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 2,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Aarav Patel",
+          "after_value": "Arav Patel",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 6,
+          "column_name": "Full_Name",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Sneha Nayar",
+          "after_value": "Sneha Nair",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 2,
+          "column_name": "Roll_Number",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "bt24cse011",
+          "after_value": "BT24CSE011",
+          "reason": "Twist rule converted Roll_Number to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 2,
+          "column_name": "Hostel",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "aryabhatta",
+          "after_value": "ARYABHATTA",
+          "reason": "Twist rule converted Hostel to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0016",
+          "source_row_number": 5,
+          "column_name": "Roll_Number",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "bt24ece042",
+          "after_value": "BT24ECE042",
+          "reason": "Twist rule converted Roll_Number to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0017",
+          "source_row_number": 5,
+          "column_name": "Hostel",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "gargi",
+          "after_value": "GARGI",
+          "reason": "Twist rule converted Hostel to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0018",
+          "source_row_number": 6,
+          "column_name": "Hostel",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "Gargi",
+          "after_value": "GARGI",
+          "reason": "Twist rule converted Hostel to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0019",
+          "source_row_number": 7,
+          "column_name": "Roll_Number",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "bt24me019",
+          "after_value": "BT24ME019",
+          "reason": "Twist rule converted Roll_Number to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0020",
+          "source_row_number": 7,
+          "column_name": "Hostel",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "cv raman",
+          "after_value": "CV RAMAN",
+          "reason": "Twist rule converted Hostel to uppercase.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0021",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Arav Patel, +91-9820112233, 2026-04-03, BT24CSE011, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        },
+        {
+          "change_id": "CHG-0022",
+          "source_row_number": 6,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Sneha Nair, +91-9845098450, 2026-06-05, , GARGI",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 5.",
+          "confidence": "HIGH",
+          "matched_source_row": 5
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 2,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 3,
+          "column_name": "Session_Date",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 5,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 6,
+          "column_name": "Session_Date",
+          "raw_value": "05/06/2026",
+          "resolved_value": "2026-06-05",
+          "alternative_interpretations": [
+            "2026-05-06"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        },
+        {
+          "source_row_number": 7,
+          "column_name": "Session_Date",
+          "raw_value": "02/03/2026",
+          "resolved_value": "2026-03-02",
+          "alternative_interpretations": [
+            "2026-02-03"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Full_Name",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "Aarav Patel",
+            "Arav Patel",
+            "Sneha Nair",
+            "Sneha Nayar",
+            "Rohan Kulkarni"
+          ]
+        },
+        {
+          "column_name": "Contact No.",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 5,
+          "sample_values": [
+            "9820112233",
+            "+91 98201-12233",
+            "09845098450",
+            "+919845098450",
+            "91 9765432109"
+          ]
+        },
+        {
+          "column_name": "Session_Date",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 5,
+          "sample_values": [
+            "03/04/2026",
+            "03/04/2026",
+            "05/06/2026",
+            "05/06/2026",
+            "02/03/2026"
+          ]
+        },
+        {
+          "column_name": "Roll_Number",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "bt24cse011",
+            "BT24CSE011",
+            "bt24ece042",
+            "bt24me019"
+          ]
+        },
+        {
+          "column_name": "Hostel",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "aryabhatta",
+            "gargi",
+            "Gargi",
+            "cv raman"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 1,
+        "duplicate_rows_removed": 2,
+        "dates_normalized": 5,
+        "ambiguous_dates_resolved": 5,
+        "phones_normalized": 5,
+        "names_canonicalized": 2,
+        "twist_actions_applied": 7,
+        "invalid_values_flagged": 0,
+        "total_changes": 22,
+        "latency_ms": 4.96,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": "Convert Hostel values to uppercase and standardize Roll_Number prefixes to uppercase."
+      }
+    },
+    "481dc60505056848a3b4a3c057f514da675ad9c5e99c095f0d4acd8746bdda47": {
+      "request_id": "req_f665cc3ea552",
+      "scenario_id": "placement_drive_contacts",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Candidate",
+        "WhatsApp",
+        "DOB",
+        "College_Email",
+        "CGPA",
+        "Department"
+      ],
+      "cleaned_rows": [
+        {
+          "Candidate": "Ananya Iyar",
+          "WhatsApp": "+91-9900112233",
+          "DOB": "2005-03-24",
+          "College_Email": "ananya.iyer@campus.edu",
+          "CGPA": "8.9",
+          "Department": "CS"
+        },
+        {
+          "Candidate": "Devika Menon",
+          "WhatsApp": "+1-4155550199",
+          "DOB": "2005-03-04",
+          "College_Email": "devika.menon@campus.edu",
+          "CGPA": "9.2",
+          "Department": "IT"
+        },
+        {
+          "Candidate": "Vikram Joshi",
+          "WhatsApp": "+91-9811223344",
+          "DOB": "2005-04-19",
+          "College_Email": "vikram.joshi@campus.edu",
+          "CGPA": "8.4",
+          "Department": "ECE"
+        }
+      ],
+      "cleaned_csv": "Candidate,WhatsApp,DOB,College_Email,CGPA,Department\nAnanya Iyar,+91-9900112233,2005-03-24,ananya.iyer@campus.edu,8.9,CS\nDevika Menon,+1-4155550199,2005-03-04,devika.menon@campus.edu,9.2,IT\nVikram Joshi,+91-9811223344,2005-04-19,vikram.joshi@campus.edu,8.4,ECE\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 2,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "ANANYA.IYER@CAMPUS.EDU",
+          "after_value": "ananya.iyer@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+1 (415) 555-0199",
+          "after_value": "+1-4155550199",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2005",
+          "after_value": "2005-03-04",
+          "reason": "Ambiguous date resolved via Inferred column order MDY (tie-breaker DMY); alternative 2005-04-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09811223344",
+          "after_value": "+91-9811223344",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "04/19/2005",
+          "after_value": "2005-04-19",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 5,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "VIKRAM.JOSHI@CAMPUS.EDU",
+          "after_value": "vikram.joshi@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 3,
+          "column_name": "Candidate",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Ananya Iyer",
+          "after_value": "Ananya Iyar",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Ananya Iyar, +91-9900112233, 2005-03-24, ananya.iyer@campus.edu, , CSE",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "raw_value": "03/04/2005",
+          "resolved_value": "2005-03-04",
+          "alternative_interpretations": [
+            "2005-04-03"
+          ],
+          "resolution_basis": "Inferred column order MDY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Candidate",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Ananya Iyar",
+            "Ananya Iyer",
+            "Devika Menon",
+            "Vikram Joshi"
+          ]
+        },
+        {
+          "column_name": "WhatsApp",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "+91 9900112233",
+            "9900112233",
+            "+1 (415) 555-0199",
+            "09811223344"
+          ]
+        },
+        {
+          "column_name": "DOB",
+          "semantic_type": "DATE",
+          "inferred_date_order": "MDY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "03/24/2005",
+            "03/24/2005",
+            "03/04/2005",
+            "04/19/2005"
+          ]
+        },
+        {
+          "column_name": "College_Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "ANANYA.IYER@CAMPUS.EDU",
+            "ananya.iyer@campus.edu",
+            "devika.menon@campus.edu",
+            "VIKRAM.JOSHI@CAMPUS.EDU"
+          ]
+        },
+        {
+          "column_name": "CGPA",
+          "semantic_type": "NUMERIC",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "8.9",
+            "9.2",
+            "8.4"
+          ]
+        },
+        {
+          "column_name": "Department",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "CS",
+            "CSE",
+            "IT",
+            "ECE"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 4,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 0,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 0,
+        "total_changes": 12,
+        "latency_ms": 4.69,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "742f238101a2df3a722cc07a94d198677223a6db47b4c71837ff176a94b63151": {
+      "request_id": "req_a2cee461d5e6",
+      "scenario_id": "placement_drive_contacts",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Candidate",
+        "WhatsApp",
+        "DOB",
+        "College_Email",
+        "CGPA",
+        "Department"
+      ],
+      "cleaned_rows": [
+        {
+          "Candidate": "Ananya Iyar",
+          "WhatsApp": "+91-9900112233",
+          "DOB": "2005-03-24",
+          "College_Email": "ananya.iyer@campus.edu",
+          "CGPA": "8.9",
+          "Department": "Computer Science"
+        },
+        {
+          "Candidate": "Devika Menon",
+          "WhatsApp": "+1-4155550199",
+          "DOB": "2005-03-04",
+          "College_Email": "devika.menon@campus.edu",
+          "CGPA": "9.2",
+          "Department": "Information Technology"
+        },
+        {
+          "Candidate": "Vikram Joshi",
+          "WhatsApp": "+91-9811223344",
+          "DOB": "2005-04-19",
+          "College_Email": "vikram.joshi@campus.edu",
+          "CGPA": "8.4",
+          "Department": "Electronics"
+        }
+      ],
+      "cleaned_csv": "Candidate,WhatsApp,DOB,College_Email,CGPA,Department\nAnanya Iyar,+91-9900112233,2005-03-24,ananya.iyer@campus.edu,8.9,Computer Science\nDevika Menon,+1-4155550199,2005-03-04,devika.menon@campus.edu,9.2,Information Technology\nVikram Joshi,+91-9811223344,2005-04-19,vikram.joshi@campus.edu,8.4,Electronics\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 2,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 2,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "ANANYA.IYER@CAMPUS.EDU",
+          "after_value": "ananya.iyer@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 3,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9900112233",
+          "after_value": "+91-9900112233",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 3,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "03/24/2005",
+          "after_value": "2005-03-24",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 4,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+1 (415) 555-0199",
+          "after_value": "+1-4155550199",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2005",
+          "after_value": "2005-03-04",
+          "reason": "Ambiguous date resolved via Inferred column order MDY (tie-breaker DMY); alternative 2005-04-03.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 5,
+          "column_name": "WhatsApp",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09811223344",
+          "after_value": "+91-9811223344",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 5,
+          "column_name": "DOB",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "04/19/2005",
+          "after_value": "2005-04-19",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 5,
+          "column_name": "College_Email",
+          "change_type": "EMAIL_NORMALIZED",
+          "before_value": "VIKRAM.JOSHI@CAMPUS.EDU",
+          "after_value": "vikram.joshi@campus.edu",
+          "reason": "Lowercased and trimmed email address.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 3,
+          "column_name": "Candidate",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Ananya Iyer",
+          "after_value": "Ananya Iyar",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 2,
+          "column_name": "Department",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CS",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Department alias 'CS' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 3,
+          "column_name": "Department",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "CSE",
+          "after_value": "Computer Science",
+          "reason": "Twist rule standardized Department alias 'CSE' to 'Computer Science'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0014",
+          "source_row_number": 4,
+          "column_name": "Department",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "IT",
+          "after_value": "Information Technology",
+          "reason": "Twist rule standardized Department alias 'IT' to 'Information Technology'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0015",
+          "source_row_number": 5,
+          "column_name": "Department",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "ECE",
+          "after_value": "Electronics",
+          "reason": "Twist rule standardized Department alias 'ECE' to 'Electronics'.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0016",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Ananya Iyar, +91-9900112233, 2005-03-24, ananya.iyer@campus.edu, , Computer Science",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 4,
+          "column_name": "DOB",
+          "raw_value": "03/04/2005",
+          "resolved_value": "2005-03-04",
+          "alternative_interpretations": [
+            "2005-04-03"
+          ],
+          "resolution_basis": "Inferred column order MDY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Candidate",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Ananya Iyar",
+            "Ananya Iyer",
+            "Devika Menon",
+            "Vikram Joshi"
+          ]
+        },
+        {
+          "column_name": "WhatsApp",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "+91 9900112233",
+            "9900112233",
+            "+1 (415) 555-0199",
+            "09811223344"
+          ]
+        },
+        {
+          "column_name": "DOB",
+          "semantic_type": "DATE",
+          "inferred_date_order": "MDY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "03/24/2005",
+            "03/24/2005",
+            "03/04/2005",
+            "04/19/2005"
+          ]
+        },
+        {
+          "column_name": "College_Email",
+          "semantic_type": "EMAIL",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "ANANYA.IYER@CAMPUS.EDU",
+            "ananya.iyer@campus.edu",
+            "devika.menon@campus.edu",
+            "VIKRAM.JOSHI@CAMPUS.EDU"
+          ]
+        },
+        {
+          "column_name": "CGPA",
+          "semantic_type": "NUMERIC",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "8.9",
+            "9.2",
+            "8.4"
+          ]
+        },
+        {
+          "column_name": "Department",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "CS",
+            "CSE",
+            "IT",
+            "ECE"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 4,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 0,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 4,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 4,
+        "invalid_values_flagged": 0,
+        "total_changes": 16,
+        "latency_ms": 4.15,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": "Standardize Department aliases (CS/CSE -> Computer Science, IT -> Information Technology)."
+      }
+    },
+    "6c2090ccfb0c919563f31bc2b2335c5f8e5cc56c9fcf4fb536c6eb3b0adf476f": {
+      "request_id": "req_e9792a099583",
+      "scenario_id": "hostel_mess_messy_export",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Resident",
+        "Phone Number",
+        "Applied On",
+        "Room",
+        "Status"
+      ],
+      "cleaned_rows": [
+        {
+          "Resident": "Karan Malhotra",
+          "Phone Number": "+91-9988776655",
+          "Applied On": "2026-03-14",
+          "Room": "H4-208",
+          "Status": "Approved"
+        },
+        {
+          "Resident": "Meera Krishnan",
+          "Phone Number": "+91-9871234560",
+          "Applied On": "31/02/2026",
+          "Room": "H2-104",
+          "Status": "Pending Review"
+        },
+        {
+          "Resident": "Siddharth Rao",
+          "Phone Number": "+91-9871234561",
+          "Applied On": "2026-04-03",
+          "Room": "H1-312",
+          "Status": "Pending Review"
+        }
+      ],
+      "cleaned_csv": "Resident,Phone Number,Applied On,Room,Status\nKaran Malhotra,+91-9988776655,2026-03-14,H4-208,Approved\nMeera Krishnan,+91-9871234560,31/02/2026,H2-104,Pending Review\nSiddharth Rao,+91-9871234561,2026-04-03,H1-312,Pending Review\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ,   ,   ,   ,   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09988776655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Applied On",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "14/03/2026",
+          "after_value": "2026-03-14",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 5,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91-99887 76655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 6,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9871234560",
+          "after_value": "+91-9871234560",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 6,
+          "column_name": "Applied On",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "31/02/2026",
+          "after_value": "31/02/2026",
+          "reason": "Impossible calendar date preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 7,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9871234561",
+          "after_value": "+91-9871234561",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 2,
+          "column_name": "Resident",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Karaan Malhotra",
+          "after_value": "Karan Malhotra",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Karan Malhotra, +91-9988776655, 2026-03-14, H4-208, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Resident",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Karaan Malhotra",
+            "Karan Malhotra",
+            "Meera Krishnan",
+            "Siddharth Rao"
+          ]
+        },
+        {
+          "column_name": "Phone Number",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "09988776655",
+            "+91-99887 76655",
+            "9871234560",
+            "+91 9871234561"
+          ]
+        },
+        {
+          "column_name": "Applied On",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "14/03/2026",
+            "2026-03-14",
+            "31/02/2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Room",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "H4-208",
+            "H4-208",
+            "H2-104",
+            "H1-312"
+          ]
+        },
+        {
+          "column_name": "Status",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "Approved",
+            "Pending Review",
+            "Pending Review"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 2,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 0,
+        "invalid_values_flagged": 1,
+        "total_changes": 11,
+        "latency_ms": 3.32,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": null
+      }
+    },
+    "d0b547690b455ff067c521e7d0d66cee034553f6116343d720f1de7dac452716": {
+      "request_id": "req_6c0b97a48e18",
+      "scenario_id": "hostel_mess_messy_export",
+      "execution_mode": "MOCK_CACHE",
+      "model_used": "deterministic-local",
+      "headers": [
+        "Resident",
+        "Phone Number",
+        "Applied On",
+        "Room",
+        "Status"
+      ],
+      "cleaned_rows": [
+        {
+          "Resident": "Karan Malhotra",
+          "Phone Number": "+91-9988776655",
+          "Applied On": "2026-03-14",
+          "Room": "H4-208",
+          "Status": "Approved"
+        },
+        {
+          "Resident": "Meera Krishnan",
+          "Phone Number": "+91-9871234560",
+          "Applied On": "31/02/2026",
+          "Room": "H2-104",
+          "Status": "PENDING_APPROVAL"
+        },
+        {
+          "Resident": "Siddharth Rao",
+          "Phone Number": "+91-9871234561",
+          "Applied On": "2026-04-03",
+          "Room": "H1-312",
+          "Status": "PENDING_APPROVAL"
+        }
+      ],
+      "cleaned_csv": "Resident,Phone Number,Applied On,Room,Status\nKaran Malhotra,+91-9988776655,2026-03-14,H4-208,Approved\nMeera Krishnan,+91-9871234560,31/02/2026,H2-104,PENDING_APPROVAL\nSiddharth Rao,+91-9871234561,2026-04-03,H1-312,PENDING_APPROVAL\n",
+      "changes": [
+        {
+          "change_id": "CHG-0001",
+          "source_row_number": 3,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "   ,   ,   ,   ,   ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0002",
+          "source_row_number": 4,
+          "column_name": "__ROW__",
+          "change_type": "BLANK_ROW_REMOVED",
+          "before_value": "",
+          "after_value": "[REMOVED]",
+          "reason": "Removed completely blank or delimiter-only row.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0003",
+          "source_row_number": 2,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "09988776655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0004",
+          "source_row_number": 2,
+          "column_name": "Applied On",
+          "change_type": "DATE_NORMALIZED",
+          "before_value": "14/03/2026",
+          "after_value": "2026-03-14",
+          "reason": "Normalized numeric date into canonical format.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0005",
+          "source_row_number": 5,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91-99887 76655",
+          "after_value": "+91-9988776655",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0006",
+          "source_row_number": 6,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "9871234560",
+          "after_value": "+91-9871234560",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0007",
+          "source_row_number": 6,
+          "column_name": "Applied On",
+          "change_type": "INVALID_VALUE_FLAGGED",
+          "before_value": "31/02/2026",
+          "after_value": "31/02/2026",
+          "reason": "Impossible calendar date preserved and flagged.",
+          "confidence": "LOW",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0008",
+          "source_row_number": 7,
+          "column_name": "Phone Number",
+          "change_type": "PHONE_NORMALIZED",
+          "before_value": "+91 9871234561",
+          "after_value": "+91-9871234561",
+          "reason": "Normalized phone number to E164_HYPHEN.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0009",
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "change_type": "AMBIGUOUS_DATE_RESOLVED",
+          "before_value": "03/04/2026",
+          "after_value": "2026-04-03",
+          "reason": "Ambiguous date resolved via Inferred column order DMY (tie-breaker DMY); alternative 2026-03-04.",
+          "confidence": "MEDIUM",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0010",
+          "source_row_number": 2,
+          "column_name": "Resident",
+          "change_type": "NAME_SPELLING_CANONICALIZED",
+          "before_value": "Karaan Malhotra",
+          "after_value": "Karan Malhotra",
+          "reason": "Merged phonetic/spelling cluster via deterministic frequency canonicalizer.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0011",
+          "source_row_number": 6,
+          "column_name": "Status",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "Pending Review",
+          "after_value": "PENDING_APPROVAL",
+          "reason": "Twist rule updated Status to PENDING_APPROVAL.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0012",
+          "source_row_number": 7,
+          "column_name": "Status",
+          "change_type": "TWIST_RULE_APPLIED",
+          "before_value": "Pending Review",
+          "after_value": "PENDING_APPROVAL",
+          "reason": "Twist rule updated Status to PENDING_APPROVAL.",
+          "confidence": "HIGH",
+          "matched_source_row": null
+        },
+        {
+          "change_id": "CHG-0013",
+          "source_row_number": 5,
+          "column_name": "__ROW__",
+          "change_type": "DUPLICATE_ROW_REMOVED",
+          "before_value": "Karan Malhotra, +91-9988776655, 2026-03-14, H4-208, ",
+          "after_value": "[REMOVED]",
+          "reason": "Removed duplicate of surviving row 2.",
+          "confidence": "HIGH",
+          "matched_source_row": 2
+        }
+      ],
+      "warnings": [
+        {
+          "source_row_number": 7,
+          "column_name": "Applied On",
+          "raw_value": "03/04/2026",
+          "resolved_value": "2026-04-03",
+          "alternative_interpretations": [
+            "2026-03-04"
+          ],
+          "resolution_basis": "Inferred column order DMY (tie-breaker DMY)"
+        }
+      ],
+      "column_profiles": [
+        {
+          "column_name": "Resident",
+          "semantic_type": "PERSON_NAME",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "Karaan Malhotra",
+            "Karan Malhotra",
+            "Meera Krishnan",
+            "Siddharth Rao"
+          ]
+        },
+        {
+          "column_name": "Phone Number",
+          "semantic_type": "PHONE",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "09988776655",
+            "+91-99887 76655",
+            "9871234560",
+            "+91 9871234561"
+          ]
+        },
+        {
+          "column_name": "Applied On",
+          "semantic_type": "DATE",
+          "inferred_date_order": "DMY",
+          "non_empty_count": 4,
+          "sample_values": [
+            "14/03/2026",
+            "2026-03-14",
+            "31/02/2026",
+            "03/04/2026"
+          ]
+        },
+        {
+          "column_name": "Room",
+          "semantic_type": "IDENTIFIER",
+          "inferred_date_order": null,
+          "non_empty_count": 4,
+          "sample_values": [
+            "H4-208",
+            "H4-208",
+            "H2-104",
+            "H1-312"
+          ]
+        },
+        {
+          "column_name": "Status",
+          "semantic_type": "CATEGORY",
+          "inferred_date_order": null,
+          "non_empty_count": 3,
+          "sample_values": [
+            "Approved",
+            "Pending Review",
+            "Pending Review"
+          ]
+        }
+      ],
+      "summary": {
+        "raw_row_count": 6,
+        "cleaned_row_count": 3,
+        "blank_rows_removed": 2,
+        "duplicate_rows_removed": 1,
+        "dates_normalized": 2,
+        "ambiguous_dates_resolved": 1,
+        "phones_normalized": 4,
+        "names_canonicalized": 1,
+        "twist_actions_applied": 2,
+        "invalid_values_flagged": 1,
+        "total_changes": 13,
+        "latency_ms": 3.43,
+        "estimated_input_tokens": 0,
+        "estimated_output_tokens": 0
+      },
+      "applied_policy": {
+        "date_order": "AUTO_INFER",
+        "ambiguous_date_tie_breaker": "DMY",
+        "target_date_format": "%Y-%m-%d",
+        "phone_format": "E164_HYPHEN",
+        "default_country_code": "+91",
+        "name_case": "TITLE",
+        "dedup_strategy": "KEEP_MOST_COMPLETE",
+        "drop_blank_rows": true,
+        "enable_ai_name_merge": true,
+        "custom_twist_instruction": "Flag any row where Status is Pending Review by setting Status to PENDING_APPROVAL."
+      }
+    }
+  }
+}
