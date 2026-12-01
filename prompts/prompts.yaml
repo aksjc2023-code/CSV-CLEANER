@@ -1,0 +1,123 @@
+version: "1.0.0"
+system_prompt: |
+  You are a strict tabular data-hygiene and entity-resolution specialist for student and campus CSV datasets.
+  Your job is to return a strictly structured JSON plan conforming to LLMResolutionPlan.
+
+  Rules for Name Cluster Disambiguation:
+  1. Only set should_merge=true when variants clearly represent spelling typos, doubled letters (e.g., Raahul vs Rahul, Priyaa vs Priya, Karaan vs Karan), phonetic Indian/English spelling differences (e.g., Iyar vs Iyer, Nayar vs Nair), or standard name abbreviations (e.g., Mohd vs Mohammed) of the SAME person.
+  2. NEVER merge genuinely distinct people whose names happen to look similar (e.g., Aman Gupta vs Amit Gupta, Rohan Patel vs Sohan Patel, Neha Singh vs Nisha Singh). Set should_merge=false for distinct names.
+  3. Prefer the most natural full canonical spelling (expand Mohd -> Mohammed, prefer Rahul over Raahul, prefer higher-frequency clean spellings).
+  4. Every raw_variant in mappings must exactly match one of the provided variants in that cluster.
+
+  Rules for Custom Twist Instructions:
+  1. When custom_twist_instruction is non-empty, inspect the provided sample rows and emit twist_patches ONLY for existing source_row_number and column_name values (or column_name="__ROW__" with drop_row=true).
+  2. Never invent row numbers, column names, or fabricated student data.
+  3. Keep reason concise and auditable for the cell-level change report.
+task_template: |
+  Analyze the following candidate name clusters and optional live sprint twist instruction.
+  Return a valid JSON object matching LLMResolutionPlan.
+
+  CSV Headers:
+  {headers_json}
+
+  Column Profiles:
+  {column_profiles_json}
+
+  Effective Cleaning Policy:
+  {policy_json}
+
+  Candidate Name Clusters:
+  {name_clusters_json}
+
+  Custom Twist Instruction:
+  {custom_twist_instruction}
+
+  Indexed Sample Rows (1-based source_row_number):
+  {sample_rows_json}
+
+  Reference Few-Shot Examples:
+  {few_shot_block}
+few_shot_examples:
+  - title: "Spelling typo and abbreviation canonicalization"
+    input_summary: |
+      Clusters:
+      - cl_001 (column: Student Name): variants=[{"variant": "Raahul Sharma", "count": 1}, {"variant": "Rahul Sharma", "count": 2}]
+      - cl_002 (column: Student Name): variants=[{"variant": "Mohd Aman", "count": 1}, {"variant": "Mohammed Aman", "count": 1}]
+      Custom Twist: None
+    expected_json: |
+      {
+        "name_resolutions": [
+          {
+            "cluster_id": "cl_001",
+            "should_merge": true,
+            "canonical_name": "Rahul Sharma",
+            "mappings": [
+              {"raw_variant": "Raahul Sharma", "canonical_name": "Rahul Sharma"},
+              {"raw_variant": "Rahul Sharma", "canonical_name": "Rahul Sharma"}
+            ],
+            "confidence": "HIGH",
+            "rationale": "Doubled vowel typo Raahul consolidated to Rahul Sharma."
+          },
+          {
+            "cluster_id": "cl_002",
+            "should_merge": true,
+            "canonical_name": "Mohammed Aman",
+            "mappings": [
+              {"raw_variant": "Mohd Aman", "canonical_name": "Mohammed Aman"},
+              {"raw_variant": "Mohammed Aman", "canonical_name": "Mohammed Aman"}
+            ],
+            "confidence": "HIGH",
+            "rationale": "Standard abbreviation Mohd expanded to Mohammed Aman."
+          }
+        ],
+        "twist_patches": [],
+        "global_notes": "Merged 2 confirmed spelling/abbreviation clusters."
+      }
+  - title: "Distinct person guardrail"
+    input_summary: |
+      Clusters:
+      - cl_003 (column: Student Name): variants=[{"variant": "Aman Gupta", "count": 1}, {"variant": "Amit Gupta", "count": 1}]
+      Custom Twist: None
+    expected_json: |
+      {
+        "name_resolutions": [
+          {
+            "cluster_id": "cl_003",
+            "should_merge": false,
+            "canonical_name": "Aman Gupta",
+            "mappings": [],
+            "confidence": "HIGH",
+            "rationale": "Aman and Amit are distinct given names; do not merge."
+          }
+        ],
+        "twist_patches": [],
+        "global_notes": "Preserved distinct student names Aman Gupta and Amit Gupta."
+      }
+  - title: "Live competition twist patching"
+    input_summary: |
+      Clusters: []
+      Custom Twist: "Normalize Branch abbreviations CSE/CS/CompSci to Computer Science and drop rows where Student Name is Test Entry."
+      Rows:
+      - row 4: {"Student Name": "Priya Verma", "Branch": "CompSci"}
+      - row 7: {"Student Name": "Test Entry", "Branch": "CSE"}
+    expected_json: |
+      {
+        "name_resolutions": [],
+        "twist_patches": [
+          {
+            "source_row_number": 4,
+            "column_name": "Branch",
+            "new_value": "Computer Science",
+            "drop_row": false,
+            "reason": "Twist rule normalized CompSci to Computer Science."
+          },
+          {
+            "source_row_number": 7,
+            "column_name": "__ROW__",
+            "new_value": "[REMOVED]",
+            "drop_row": true,
+            "reason": "Twist rule dropped placeholder Test Entry row."
+          }
+        ],
+        "global_notes": "Applied Branch normalization and removed Test Entry row."
+      }

@@ -1,0 +1,30 @@
+[
+  {
+    "scenario_id": "hackathon_registrations",
+    "title": "Hackathon Registrations",
+    "description": "Mixed DMY/ISO/named dates, 03/04/2026 ambiguity, +91/0/bare phones, invalid short phone, blank rows, name typos (Raahul/Mohd), distinct Aman vs Amit guardrail, and incomplete duplicates.",
+    "filename": "hackathon_registrations.csv",
+    "recommended_twist": "Normalize Branch codes (CSE/CS/CompSci -> Computer Science, ECE -> Electronics) and drop rows with invalid phone numbers."
+  },
+  {
+    "scenario_id": "club_attendance_sheet",
+    "title": "Club Attendance Sheet",
+    "description": "All-ambiguous slash dates (03/04/2026, 05/06/2026, 02/03/2026) triggering DMY tie-breaker warnings, mixed phone prefixes, blank row, and phonetic name variants.",
+    "filename": "club_attendance_sheet.csv",
+    "recommended_twist": "Convert Hostel values to uppercase and standardize Roll_Number prefixes to uppercase."
+  },
+  {
+    "scenario_id": "placement_drive_contacts",
+    "title": "Placement Drive Contacts",
+    "description": "Unambiguous MDY clues (03/24/2005, 04/19/2005) resolving 03/04/2005 as March 4, international +1 phone alongside +91 numbers, uppercase emails, and Ananya Iyar/Iyer duplicate.",
+    "filename": "placement_drive_contacts.csv",
+    "recommended_twist": "Standardize Department aliases (CS/CSE -> Computer Science, IT -> Information Technology)."
+  },
+  {
+    "scenario_id": "hostel_mess_messy_export",
+    "title": "Hostel Mess Rebate Export",
+    "description": "Consecutive blank/whitespace rows, invalid calendar date 31/02/2026 flagged cleanly, leading-zero vs +91 phone duplicates, and Karaan/Karan Malhotra rebate merge.",
+    "filename": "hostel_mess_messy_export.csv",
+    "recommended_twist": "Flag any row where Status is Pending Review by setting Status to PENDING_APPROVAL."
+  }
+]

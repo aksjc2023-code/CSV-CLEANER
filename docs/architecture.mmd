@@ -1,0 +1,18 @@
+flowchart TD
+    U["User or Judge Input (CSV Upload, Raw Text, or Seed Preset + Optional Twist Rule)"] --> P["Orchestrator (src/pipeline.py)"]
+    P --> S1["Stage 1: Delimiter Sniff, Row Indexing, and Blank Row Removal"]
+    S1 --> S2["Stage 2: Dynamic Semantic Column Profiler and DMY/MDY Endianness Detector"]
+    S2 --> S3["Stage 3: Deterministic Normalizers (Dates, Ambiguity Check, +91 Phones, Emails)"]
+    S3 --> S4["Stage 4: Phonetic and Edit-Distance Candidate Blocking Index"]
+    S4 --> R{"USE_MOCK or Cache Match?"}
+    R -- "Yes (Seed or Hash Hit)" --> MC["Mock Cache Store (data/mock_responses.json)"]
+    R -- "No (Live or Unseen CSV)" --> G1["Primary Model: gemini-4-hydrogen (Prompts from prompts/prompts.yaml)"]
+    G1 -- "Timeout or 429 Error" --> G2["Fallback Model: gemini-3.5-flash-lite"]
+    G2 -- "Offline or Failure" --> DF["Local Deterministic Phonetic and Twist Fallback"]
+    G1 -- "Structured JSON" --> V["Stage 5: Pydantic v2 Guardrails (src/schemas.py LLMResolutionPlan)"]
+    G2 -- "Structured JSON" --> V
+    MC --> OUT
+    DF --> S6
+    V --> S6["Stage 6: Name Canonicalization, Twist Patching, and Composite Deduplication"]
+    S6 --> OUT["CleanCsvResponse (Cleaned CSV, Cell-Level ChangeReport, AmbiguityWarnings, Metrics)"]
+    OUT --> UI["Single-Screen FastAPI Web UI and Downloadable CSV / Audit JSON"]

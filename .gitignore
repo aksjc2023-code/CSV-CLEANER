@@ -1,0 +1,30 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
