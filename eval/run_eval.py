@@ -8,9 +8,9 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from src.config import SETTINGS
-from src.pipeline import clean_csv
-from src.schemas import EvalCaseResult, EvalDatasetFile, EvalSuiteReport, EvalTestCase
+from backend.config import SETTINGS
+from backend.pipeline import clean_csv
+from backend.schemas import EvalCaseResult, EvalDatasetFile, EvalSuiteReport, EvalTestCase
 
 
 def _percentile(sorted_values: list[float], pct: float) -> float:

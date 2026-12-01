@@ -9,7 +9,7 @@
 
 1. Open a terminal in the project root (`MESSY CSV CLEANER`) and run:
    ```powershell
-   python -m uvicorn src.app:app --reload
+   python -m uvicorn backend.app:app --reload
    ```
 2. Confirm `/api/health` is green by opening `http://127.0.0.1:8000` (loads instantly in `< 100 ms`).
 3. Keep `USE_MOCK=true` in `.env` (default) for guaranteed zero-flake demos, OR set `USE_MOCK=false` with a valid `GEMINI_API_KEY` if you want live `gemini-4-hydrogen` calls on unseen twists.
@@ -65,6 +65,6 @@ Amit Verma,+919811122335,2026-03-19,IT
 
 ## 2. Offline / API Failure Fallback Protocol
 
-- **Default Safe Mode:** `USE_MOCK=true` in `src/config.py` / `.env`. Seed presets hit `data/mock_responses.json` (`MOCK_CACHE`), while any unseen judge CSV or custom policy automatically executes the full local 6-stage deterministic + phonetic + twist engine (`DETERMINISTIC_FALLBACK`) in `< 15 ms` with zero network dependency.
+- **Default Safe Mode:** `USE_MOCK=true` in `backend/config.py` / `.env`. Seed presets hit `data/mock_responses.json` (`MOCK_CACHE`), while any unseen judge CSV or custom policy automatically executes the full local 6-stage deterministic + phonetic + twist engine (`DETERMINISTIC_FALLBACK`) in `< 15 ms` with zero network dependency.
 - **UI Override:** Check **`Force Mock Cache`** in **Cleaning Analysis** at any time to bypass external API calls completely.
-- **Live Gemini Timeout/429 Recovery:** When `USE_MOCK=false`, `src/pipeline.py` automatically retries with `gemini-3.5-flash-lite` (`MAX_API_RETRIES=2`, `18s` timeout) and falls back cleanly to `DETERMINISTIC_FALLBACK` if unreachable—never crashing a live demo.
+- **Live Gemini Timeout/429 Recovery:** When `USE_MOCK=false`, `backend/pipeline.py` automatically retries with `gemini-3.5-flash-lite` (`MAX_API_RETRIES=2`, `18s` timeout) and falls back cleanly to `DETERMINISTIC_FALLBACK` if unreachable—never crashing a live demo.

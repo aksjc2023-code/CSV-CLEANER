@@ -26,6 +26,8 @@ node_modules/
 Thumbs.db
 .vscode/
 .idea/
+.agents/
+design-system/
 exports/
 *.log
 *.tmp

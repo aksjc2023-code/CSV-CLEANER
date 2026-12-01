@@ -31,7 +31,7 @@ For the full 6-stage pipeline and model routing details, see [docs/ARCHITECTURE.
 ```powershell
 pip install -r requirements.txt
 copy .env.example .env
-python -m uvicorn src.app:app --reload
+python -m uvicorn backend.app:app --reload
 ```
 
 Open **http://127.0.0.1:8000** in your browser. (`USE_MOCK=true` works offline out of the box; set `USE_MOCK=false` and add `GEMINI_API_KEY` in `.env` for live Gemini 4 calls.)
@@ -47,10 +47,11 @@ Verified via `python -m eval.run_eval` (`DETERMINISTIC_FALLBACK`, zero mock shor
 | **p95 Latency** | `7.73 ms` |
 | **Offline Tokens** | `0` |
 
-## Project Files
+## Project Structure
 
-- [src/app.py](src/app.py) & [src/static/index.html](src/static/index.html) — FastAPI server and single-page UI
-- [src/pipeline.py](src/pipeline.py) — 6-stage hybrid cleaning and audit engine
-- [src/schemas.py](src/schemas.py) & [src/config.py](src/config.py) — Pydantic v2 contracts and settings
+- [backend/app.py](backend/app.py) — FastAPI API server and static frontend mount
+- [backend/pipeline.py](backend/pipeline.py) — 6-stage hybrid cleaning and audit engine
+- [backend/schemas.py](backend/schemas.py) & [backend/config.py](backend/config.py) — Pydantic v2 contracts and settings
+- [frontend/index.html](frontend/index.html), [frontend/css/styles.css](frontend/css/styles.css), [frontend/js/app.js](frontend/js/app.js) — Separated HTML, CSS, and JS UI
 - [prompts/prompts.yaml](prompts/prompts.yaml) — Versioned Gemini system prompt and few-shot examples
 - [docs/PLAN.md](docs/PLAN.md) & [DEMO_SCRIPT.md](DEMO_SCRIPT.md) — Scope plan and 3-minute live demo guide

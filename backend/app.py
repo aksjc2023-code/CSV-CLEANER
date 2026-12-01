@@ -1,4 +1,4 @@
-"""FastAPI server and single-screen CleanCSV entrypoint."""
+"""FastAPI backend server and static frontend entrypoint for CleanCSV."""
 
 from __future__ import annotations
 
@@ -9,12 +9,14 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
 
-from src.config import SETTINGS
-from src.pipeline import clean_csv_async, list_seed_scenarios, load_seed_csv
-from src.schemas import CleanCsvRequest, CleanCsvResponse, SeedScenarioMeta
+from backend.config import SETTINGS
+from backend.pipeline import clean_csv_async, list_seed_scenarios, load_seed_csv
+from backend.schemas import CleanCsvRequest, CleanCsvResponse, SeedScenarioMeta
 
-STATIC_INDEX_PATH: Path = Path(__file__).resolve().parent / "static" / "index.html"
+FRONTEND_DIR: Path = Path(__file__).resolve().parent.parent / "frontend"
+FRONTEND_INDEX_PATH: Path = FRONTEND_DIR / "index.html"
 
 app = FastAPI(
     title="CleanCSV — Messy CSV Cleaner API",
@@ -30,17 +32,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
+app.mount("/js", StaticFiles(directory=FRONTEND_DIR / "js"), name="js")
+
 
 @lru_cache(maxsize=1)
 def _read_index_html() -> str:
-    if not STATIC_INDEX_PATH.exists():
-        raise FileNotFoundError(f"Frontend entrypoint missing: {STATIC_INDEX_PATH}")
-    return STATIC_INDEX_PATH.read_text(encoding="utf-8")
+    if not FRONTEND_INDEX_PATH.exists():
+        raise FileNotFoundError(f"Frontend entrypoint missing: {FRONTEND_INDEX_PATH}")
+    return FRONTEND_INDEX_PATH.read_text(encoding="utf-8")
 
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_home() -> HTMLResponse:
-    """Serve the 60fps CleanCSV single-page frontend."""
+    """Serve the CleanCSV single-page frontend."""
     return HTMLResponse(content=_read_index_html())
 
 
@@ -107,4 +112,4 @@ async def export_cleaned_csv(request: CleanCsvRequest) -> Response:
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("src.app:app", host=SETTINGS.app_host, port=SETTINGS.app_port, reload=False)
+    uvicorn.run("backend.app:app", host=SETTINGS.app_host, port=SETTINGS.app_port, reload=False)

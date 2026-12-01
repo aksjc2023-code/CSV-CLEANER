@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanCSV — Messy CSV Cleaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ================= HOME LANDING VIEW ================= -->
+  <section id="view-home" class="home-wrap view-active">
+    <header class="glass-navbar">
+      <div class="brand-lockup">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#059669"/>
+          <ellipse cx="14" cy="9.5" rx="6.5" ry="2.5" stroke="#fff" stroke-width="1.8"/>
+          <path d="M7.5 9.5v4.5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V9.5" stroke="#fff" stroke-width="1.8"/>
+          <path d="M7.5 14v4.5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V14" stroke="#fff" stroke-width="1.8"/>
+        </svg>
+        <span>CleanCSV</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-link-btn active" type="button" data-nav="home">Home</button>
+        <button class="nav-link-btn" type="button" data-nav="preview">Data Preview</button>
+        <button class="nav-link-btn" type="button" data-nav="analysis">Clean &amp; Twist</button>
+        <button class="nav-link-btn" type="button" data-nav="report">Report</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="home-theme-btn" title="Toggle light or dark theme" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="btn btn-primary" type="button" id="hero-get-started">
+          Get Started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-grid">
+      <div>
+        <span class="pill pill-emerald" style="margin-bottom: 14px;">Hybrid Rule + Gemini 4 Data Engine</span>
+        <h1 class="hero-title">
+          Your Data,<br/>
+          <span class="hero-clean-word">
+            Clean
+            <svg class="hero-swoosh" viewBox="0 0 160 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 9C48 2 112 2 158 7" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          &amp; Ready.
+        </h1>
+        <p class="hero-subtitle">
+          Upload any messy student, attendance, or registration CSV. CleanCSV fixes mixed and ambiguous dates like <span class="mono">03/04/2026</span>, standardizes <span class="mono">+91</span> phone numbers, resolves spelling variations, drops blank rows, and generates a cell-by-cell audit report.
+        </p>
+        <div class="hero-checks">
+          <span class="hero-check-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Remove Duplicates
+          </span>
+          <span class="hero-check-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Fix Formatting
+          </span>
+          <span class="hero-check-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Flag Ambiguities
+          </span>
+          <span class="hero-check-item">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Generate Audit Report
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-diagram" aria-hidden="true">
+        <div class="mini-sheet">
+          <div class="mini-sheet-head">
+            <span class="pill pill-rose">From Messy</span>
+            <span class="mono" style="color:var(--text-muted)">raw.csv</span>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell bad">Raahul S.</div>
+            <div class="mini-cell bad">9876543210</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell bad">03/04/2026</div>
+            <div class="mini-cell bad">2026-04-03</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell bad">, , , ,</div>
+            <div class="mini-cell bad">rahul   s</div>
+          </div>
+        </div>
+        <div class="mini-sheet clean-sheet">
+          <div class="mini-sheet-head">
+            <span class="pill pill-emerald">To Clean</span>
+            <span class="mono" style="color:var(--accent-primary)">cleaned.csv</span>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell good">Rahul Sharma</div>
+            <div class="mini-cell good">+91-9876543210</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell good">2026-04-03</div>
+            <div class="mini-cell good">DMY Flagged</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-cell good">0 Blanks</div>
+            <div class="mini-cell good">Deduplicated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dropzone-card">
+      <input type="file" id="csv-file-input" accept=".csv,text/csv" class="hidden" />
+      <div class="dropzone-inner" id="dropzone-area" role="button" tabindex="0" aria-label="Drop or select a CSV file">
+        <div class="dropzone-left">
+          <div class="dropzone-icon-box">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 18px; font-weight: 800;">Drop your CSV file here</div>
+            <div style="color: var(--text-secondary); font-size: 13.5px; margin-top: 2px;">
+              or click to browse files &middot; Supports <span class="mono">CSV</span> &middot; Max size <span class="mono">2MB</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="pill pill-emerald">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Zero Storage &middot; Instant Audit
+          </span>
+          <button class="btn btn-secondary btn-sm" type="button" id="toggle-paste-btn">Paste Raw CSV</button>
+        </div>
+      </div>
+
+      <div id="paste-panel" class="paste-box-wrap hidden">
+        <label class="field-label" for="paste-csv-textarea">Paste raw CSV content (for live unseen judge datasets)</label>
+        <textarea id="paste-csv-textarea" class="raw-textarea" placeholder="Student Name,Mobile,Registration Date,Email&#10;Raahul Sharma,9876543210,03/04/2026,RAHUL@COLLEGE.EDU"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:10px;">
+          <button class="btn btn-primary btn-sm" type="button" id="analyze-pasted-btn">Analyze &amp; Preview CSV</button>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-top:20px; gap:10px; flex-wrap:wrap;">
+        <span style="font-weight: 700; font-size: 13.5px; color: var(--text-secondary);">Or test immediately with a campus seed dataset:</span>
+        <span id="seed-status-note" class="mono" style="font-size:12px; color:var(--text-muted);">Loading presets...</span>
+      </div>
+      <div class="seed-strip" id="seed-presets-grid"></div>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon" style="background:var(--tint-amber-bg); color:var(--tint-amber-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div><div style="font-weight:700;">Fast Processing</div><div style="font-size:12px; color:var(--text-muted);">Sub-second local rules</div></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon" style="background:var(--tint-blue-bg); color:var(--tint-blue-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        </div>
+        <div><div style="font-weight:700;">Dynamic Profiling</div><div style="font-size:12px; color:var(--text-muted);">Works on unseen columns</div></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon" style="background:var(--tint-emerald-bg); color:var(--tint-emerald-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div><div style="font-weight:700;">Ambiguity Guardrails</div><div style="font-size:12px; color:var(--text-muted);">Flags dual-valid dates</div></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon" style="background:var(--tint-violet-bg); color:var(--tint-violet-ink);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+        </div>
+        <div><div style="font-weight:700;">Full Audit Trail</div><div style="font-size:12px; color:var(--text-muted);">Every cell change logged</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKSPACE SHELL (Preview / Analysis / Report) ================= -->
+  <div id="workspace-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="8" fill="#10b981"/>
+            <ellipse cx="14" cy="9.5" rx="6.5" ry="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M7.5 9.5v4.5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V9.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M7.5 14v4.5c0 1.38 2.91 2.5 6.5 2.5s6.5-1.12 6.5-2.5V14" stroke="#fff" stroke-width="1.8"/>
+          </svg>
+          <span>CleanCSV</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+          <button class="side-item" type="button" data-nav="home">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Home
+          </button>
+          <button class="side-item active" type="button" data-nav="preview">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Data Preview
+          </button>
+          <button class="side-item" type="button" data-nav="analysis">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            Cleaning Analysis
+          </button>
+          <button class="side-item" type="button" data-nav="report">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Cleaning Report
+          </button>
+        </nav>
+      </div>
+      <div>
+        <div class="sidebar-promo">
+          <div class="sidebar-promo-title">Smarter Data.<br/>Better Decisions.</div>
+          <svg width="100%" height="36" viewBox="0 0 180 36" fill="none" aria-hidden="true">
+            <rect x="6" y="22" width="16" height="12" rx="3" fill="#065f46"/>
+            <rect x="28" y="16" width="16" height="18" rx="3" fill="#059669"/>
+            <rect x="50" y="10" width="16" height="24" rx="3" fill="#10b981"/>
+            <rect x="72" y="4" width="16" height="30" rx="3" fill="#34d399"/>
+            <path d="M100 26 L128 16 L150 20 L172 6" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sidebar-footer">Built for Students &middot; Electromania</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="icon-btn mobile-menu-btn" type="button" id="mobile-menu-btn" aria-label="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb-pill" id="breadcrumb-text">CleanCSV &rsaquo; Data Preview</div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill pill-neutral mono" id="mode-badge">MODE: READY</span>
+          <button class="btn btn-secondary btn-sm" type="button" id="load-another-btn">Upload / Switch CSV</button>
+          <button class="icon-btn" type="button" id="shell-theme-btn" title="Toggle light or dark theme" aria-label="Toggle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== SUB-VIEW 1: DATA PREVIEW & ANALYSIS (Ref Image 1) ===== -->
+      <section id="view-preview" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Data Preview &amp; <span class="accent">Analysis</span></h1>
+            <p class="page-subtitle">Inspect the raw CSV rows, column types, and detected anomalies before exporting.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="preview-clean-cta">
+            Clean My Data
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="kpi-grid-5">
+          <div class="kpi-card stagger-card" style="--stagger-i:0;">
+            <div class="kpi-left">
+              <div class="kpi-icon-badge" style="background:var(--tint-emerald-bg); color:var(--tint-emerald-ink);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:13px;">File Loaded</div>
+                <div class="mono" id="pv-filename" style="font-size:12px; color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">dataset.csv</div>
+                <div class="kpi-meta tabular" id="pv-filesize">0 KB &middot; 0 rows</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card tint-blue stagger-card" style="--stagger-i:1;">
+            <div class="kpi-left">
+              <div class="kpi-icon-badge" style="color:var(--tint-blue-ink);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              </div>
+              <div>
+                <div class="kpi-val tabular" id="pv-dup-count">0</div>
+                <div class="kpi-label">Duplicate Rows</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card tint-rose stagger-card" style="--stagger-i:2;">
+            <div class="kpi-left">
+              <div class="kpi-icon-badge" style="color:var(--tint-rose-ink);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="kpi-val tabular" id="pv-blank-count">0</div>
+                <div class="kpi-label">Blank &amp; Flagged</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card tint-violet stagger-card" style="--stagger-i:3;">
+            <div class="kpi-left">
+              <div class="kpi-icon-badge" style="color:var(--tint-violet-ink);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <div class="kpi-val tabular" id="pv-date-count">0</div>
+                <div class="kpi-label">Date Fixes</div>
+              </div>
+            </div>
+          </div>
+          <div class="kpi-card tint-emerald stagger-card" style="--stagger-i:4;">
+            <div class="kpi-left">
+              <div class="kpi-icon-badge" style="color:var(--tint-emerald-ink);">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="kpi-val tabular" id="pv-phone-count">0</div>
+                <div class="kpi-label">Phone Fixes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split-60-40">
+          <div class="panel">
+            <div class="panel-head">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <h2 class="panel-title">Original Data</h2>
+                <span class="pill pill-emerald">Raw File Data</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <input type="search" id="raw-table-search" class="field-control" placeholder="Filter raw rows..." style="padding:6px 10px; width:170px;" />
+                <button class="btn btn-secondary btn-sm" type="button" id="raw-show-all-btn">Show All</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="raw-table-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Data Insights</h2>
+              <button class="btn btn-ghost btn-sm" type="button" data-nav="analysis">Configure Rules &rarr;</button>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="donut-track" cx="60" cy="60" r="46" />
+                  <circle class="donut-issue" id="pv-donut-issue" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
+                  <circle class="donut-clean" id="pv-donut-clean" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-pct tabular" id="pv-quality-pct">0%</div>
+                  <div class="donut-sub">Clean Score</div>
+                </div>
+              </div>
+              <div class="legend-list">
+                <div class="legend-row">
+                  <span><span class="legend-dot" style="background:#10b981;"></span>Clean Cells</span>
+                  <span class="tabular" id="pv-clean-ratio">0%</span>
+                </div>
+                <div class="legend-row">
+                  <span><span class="legend-dot" style="background:#f59e0b;"></span>Issues Found</span>
+                  <span class="tabular" id="pv-issue-ratio">0%</span>
+                </div>
+                <div class="legend-row" style="color:var(--text-muted); font-size:12px;">
+                  <span>Name Merges</span>
+                  <span class="tabular" id="pv-name-count">0</span>
+                </div>
+              </div>
+            </div>
+            <div class="pill pill-emerald" id="pv-insight-note" style="border-radius:12px; padding:10px 14px; font-weight:500;">
+              Column types profiled dynamically. Ready to normalize.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Detected Issues</h2>
+            <span class="mono" style="font-size:12px; color:var(--text-muted);" id="pv-col-summary">0 columns profiled</span>
+          </div>
+          <div class="kpi-grid-4" id="detected-issues-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===== SUB-VIEW 2: CLEANING ANALYSIS & TWIST STUDIO (Ref Image 4) ===== -->
+      <section id="view-analysis" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Cleaning <span class="accent">Analysis</span> &amp; Twist Studio</h1>
+            <p class="page-subtitle">Review Before vs. After impact, tune normalization rules, or apply a live sprint Twist.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="run-clean-btn">
+            Clean My Data
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <div class="kpi-grid-4" id="analysis-spark-kpis"></div>
+
+        <div class="split-50-50">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Data Quality Overview</h2>
+              <span class="pill pill-emerald tabular" id="an-score-pill">Overall Score 100/100</span>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg class="donut-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="donut-track" cx="60" cy="60" r="46" />
+                  <circle class="donut-issue" id="an-donut-issue" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
+                  <circle class="donut-clean" id="an-donut-clean" cx="60" cy="60" r="46" stroke-dasharray="289.03" stroke-dashoffset="289.03" />
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-pct tabular" id="an-quality-pct">0%</div>
+                  <div class="donut-sub">Post-Clean</div>
+                </div>
+              </div>
+              <div class="legend-list" id="an-profile-list"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Issues Trend (Before vs. After)</h2>
+              <div style="display:flex; align-items:center; gap:12px; font-size:12px; font-weight:600;">
+                <span><span class="legend-dot" style="background:#94a3b8;"></span>Before</span>
+                <span><span class="legend-dot" style="background:#10b981;"></span>Remaining</span>
+              </div>
+            </div>
+            <div class="bar-chart" id="before-after-chart"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Cleaning Policy &amp; Live Competition Twist</h2>
+            <button class="btn btn-secondary btn-sm hidden" type="button" id="apply-rec-twist-btn">Apply Recommended Twist</button>
+          </div>
+          <div class="policy-grid">
+            <div class="field-group">
+              <label class="field-label" for="pol-date-order">Date Endianness</label>
+              <select id="pol-date-order" class="field-control">
+                <option value="AUTO_INFER" selected>Auto Infer Column (DMY/MDY)</option>
+                <option value="DMY">Force DD/MM/YYYY (DMY)</option>
+                <option value="MDY">Force MM/DD/YYYY (MDY)</option>
+                <option value="YMD">Force YYYY-MM-DD (YMD)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pol-phone-fmt">Phone Format</label>
+              <select id="pol-phone-fmt" class="field-control">
+                <option value="E164_HYPHEN" selected>+91-9876543210 (Hyphen)</option>
+                <option value="E164">+919876543210 (Compact)</option>
+                <option value="LOCAL_10">9876543210 (10-digit)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pol-name-case">Name Casing</label>
+              <select id="pol-name-case" class="field-control">
+                <option value="TITLE" selected>Title Case (Rahul Sharma)</option>
+                <option value="UPPER">UPPER CASE</option>
+                <option value="LOWER">lower case</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="pol-dedup">Duplicate Strategy</label>
+              <select id="pol-dedup" class="field-control">
+                <option value="KEEP_MOST_COMPLETE" selected>Keep Most Complete &amp; Backfill</option>
+                <option value="KEEP_FIRST">Keep First Row</option>
+                <option value="KEEP_LAST">Keep Last Row</option>
+                <option value="FLAG_ONLY">Flag Only (Keep All)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="check-label"><input type="checkbox" id="pol-drop-blank" checked /> Drop Completely Blank Rows</label>
+            <label class="check-label"><input type="checkbox" id="pol-ai-names" checked /> AI Name Spelling Resolution</label>
+            <label class="check-label"><input type="checkbox" id="pol-force-mock" /> Force Mock Cache</label>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="pol-twist">Live Twist Instruction (Optional natural-language rule)</label>
+            <div class="twist-box">
+              <textarea id="pol-twist" class="twist-input" placeholder="Example: Normalize Branch codes (CSE/CS/CompSci -> Computer Science) and drop rows with invalid phone numbers."></textarea>
+              <button class="btn btn-primary" type="button" id="apply-clean-btn">Apply &amp; View Report &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SUB-VIEW 3: CLEANING REPORT & DIFF (Ref Image 3) ===== -->
+      <section id="view-report" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Cleaning <span class="accent">Report</span></h1>
+            <p class="page-subtitle">Full cell-by-cell audit log, ambiguity disclosures, and side-by-side CSV export.</p>
+          </div>
+        </div>
+
+        <div class="success-banner">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="kpi-icon-badge" style="background:#059669; color:#ffffff;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:800; font-size:15px;">Cleaning Completed Successfully!</div>
+              <div style="font-size:12.5px; color:var(--text-secondary);" id="rp-subtitle">Your data is clean, deduplicated, and ready for export.</div>
+            </div>
+          </div>
+          <div class="banner-stats">
+            <div><div class="banner-stat-k">Processing Time</div><div class="banner-stat-v tabular mono" id="rp-latency">0 ms</div></div>
+            <div><div class="banner-stat-k">Engine / Model</div><div class="banner-stat-v mono" id="rp-model">deterministic-local</div></div>
+            <div><div class="banner-stat-k">Original Rows</div><div class="banner-stat-v tabular" id="rp-raw-rows">0</div></div>
+            <div><div class="banner-stat-k">Cleaned Rows</div><div class="banner-stat-v tabular" id="rp-clean-rows">0</div></div>
+          </div>
+        </div>
+
+        <div id="ambiguity-callout" class="ambiguity-banner hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <strong>Ambiguity Warnings (Dual-Interpretation Dates Resolved)</strong>
+            <span class="pill pill-amber tabular" id="amb-count-pill">0 warnings</span>
+          </div>
+          <div id="ambiguity-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="kpi-grid-4" id="report-spark-kpis"></div>
+
+        <div class="split-50-50">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Detailed Changes Log</h2>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="segmented" role="tablist" aria-label="Change log view">
+                  <button class="seg-btn active" type="button" id="log-mode-summary">Grouped Summary</button>
+                  <button class="seg-btn" type="button" id="log-mode-cells">All Cell Changes</button>
+                </div>
+                <select id="log-type-filter" class="field-control hidden" style="padding:5px 9px; font-size:12px;">
+                  <option value="ALL">All Change Types</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap" id="changes-table-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Cleaned Data Preview</h2>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="pill pill-neutral tabular" id="rp-orig-size">0 KB</span>
+                <span class="pill pill-emerald tabular" id="rp-clean-size">0 KB</span>
+              </div>
+            </div>
+            <div class="table-wrap" id="cleaned-table-wrap"></div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <div>
+            <div style="font-weight:800; font-size:15px;">Your data is now clean and audited!</div>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Download the RFC-4180 cleaned CSV or full JSON change report.</div>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-secondary" type="button" id="copy-csv-btn">Copy Cleaned CSV</button>
+            <button class="btn btn-primary" type="button" id="download-csv-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Cleaned CSV
+            </button>
+            <button class="btn btn-secondary" type="button" id="download-json-btn">Download Report (JSON)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay" role="dialog" aria-modal="true" aria-labelledby="loading-title" aria-hidden="true">
+    <div class="loading-card">
+      <svg class="loading-spinner" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" stroke="var(--border-subtle)" stroke-width="4" />
+        <path d="M22 4a18 18 0 0 1 18 18" stroke="var(--accent-primary)" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+        <h2 id="loading-title" class="loading-title">Uploading CSV...</h2>
+        <p id="loading-subtitle" class="loading-subtitle">Reading file and profiling columns</p>
+        <div id="loading-file" class="loading-file mono"></div>
+      </div>
+      <div class="loading-bar-track" aria-hidden="true">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

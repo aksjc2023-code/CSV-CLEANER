@@ -11,11 +11,29 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 3,
-        "required_change_types": ["DATE_NORMALIZED", "PHONE_NORMALIZED"],
-        "must_contain_substrings_in_csv": ["+91-9876543210", "+91-9876511223", "+91-9123456780", "2026-03-24", "2026-03-18", "2026-04-03"],
+        "required_change_types": [
+          "DATE_NORMALIZED",
+          "PHONE_NORMALIZED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "+91-9876543210",
+          "+91-9876511223",
+          "+91-9123456780",
+          "2026-03-24",
+          "2026-03-18",
+          "2026-04-03"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Phone", "expected_value": "+91-9876543210"},
-          {"row_index": 2, "column_name": "Joined_Date", "expected_value": "2026-04-03"}
+          {
+            "row_index": 0,
+            "column_name": "Phone",
+            "expected_value": "+91-9876543210"
+          },
+          {
+            "row_index": 2,
+            "column_name": "Joined_Date",
+            "expected_value": "2026-04-03"
+          }
         ]
       }
     },
@@ -30,11 +48,25 @@
       "assertions": {
         "expected_cleaned_row_count": 1,
         "min_duplicates_removed": 1,
-        "required_change_types": ["DUPLICATE_ROW_REMOVED", "DUPLICATE_FIELD_BACKFILLED"],
-        "must_contain_substrings_in_csv": ["aarav@college.edu", "AlphaCoders"],
+        "required_change_types": [
+          "DUPLICATE_ROW_REMOVED",
+          "DUPLICATE_FIELD_BACKFILLED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "aarav@college.edu",
+          "AlphaCoders"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Email", "expected_value": "aarav@college.edu"},
-          {"row_index": 0, "column_name": "Team", "expected_value": "AlphaCoders"}
+          {
+            "row_index": 0,
+            "column_name": "Email",
+            "expected_value": "aarav@college.edu"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Team",
+            "expected_value": "AlphaCoders"
+          }
         ]
       }
     },
@@ -49,9 +81,18 @@
       "assertions": {
         "expected_cleaned_row_count": 2,
         "min_duplicates_removed": 2,
-        "required_change_types": ["NAME_SPELLING_CANONICALIZED", "DUPLICATE_ROW_REMOVED"],
-        "must_contain_substrings_in_csv": ["Rahul Sharma", "Mohammed Aman"],
-        "must_not_contain_substrings_in_csv": ["Raahul Sharma", "Mohd Aman"]
+        "required_change_types": [
+          "NAME_SPELLING_CANONICALIZED",
+          "DUPLICATE_ROW_REMOVED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "Rahul Sharma",
+          "Mohammed Aman"
+        ],
+        "must_not_contain_substrings_in_csv": [
+          "Raahul Sharma",
+          "Mohd Aman"
+        ]
       }
     },
     {
@@ -64,11 +105,27 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 1,
-        "required_change_types": ["NAME_CASE_WHITESPACE_FIXED", "EMAIL_NORMALIZED", "WHITESPACE_TRIMMED"],
+        "required_change_types": [
+          "NAME_CASE_WHITESPACE_FIXED",
+          "EMAIL_NORMALIZED",
+          "WHITESPACE_TRIMMED"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Student Name", "expected_value": "Sneha Iyer"},
-          {"row_index": 0, "column_name": "Email", "expected_value": "sneha.iyer@campus.edu"},
-          {"row_index": 0, "column_name": "Club", "expected_value": "Robotics Club"}
+          {
+            "row_index": 0,
+            "column_name": "Student Name",
+            "expected_value": "Sneha Iyer"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Email",
+            "expected_value": "sneha.iyer@campus.edu"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Club",
+            "expected_value": "Robotics Club"
+          }
         ]
       }
     },
@@ -87,8 +144,16 @@
       "assertions": {
         "expected_cleaned_row_count": 1,
         "expected_cells": [
-          {"row_index": 0, "column_name": "Student Name", "expected_value": "PRIYA VERMA"},
-          {"row_index": 0, "column_name": "Mobile", "expected_value": "+919876511223"}
+          {
+            "row_index": 0,
+            "column_name": "Student Name",
+            "expected_value": "PRIYA VERMA"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Mobile",
+            "expected_value": "+919876511223"
+          }
         ]
       }
     },
@@ -105,7 +170,9 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 2,
-        "required_change_types": ["INVALID_VALUE_FLAGGED"]
+        "required_change_types": [
+          "INVALID_VALUE_FLAGGED"
+        ]
       }
     },
     {
@@ -119,10 +186,20 @@
       "assertions": {
         "expected_cleaned_row_count": 2,
         "min_ambiguous_dates_resolved": 1,
-        "required_change_types": ["AMBIGUOUS_DATE_RESOLVED"],
+        "required_change_types": [
+          "AMBIGUOUS_DATE_RESOLVED"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Registration Date", "expected_value": "2026-03-24"},
-          {"row_index": 1, "column_name": "Registration Date", "expected_value": "2026-04-03"}
+          {
+            "row_index": 0,
+            "column_name": "Registration Date",
+            "expected_value": "2026-03-24"
+          },
+          {
+            "row_index": 1,
+            "column_name": "Registration Date",
+            "expected_value": "2026-04-03"
+          }
         ]
       }
     },
@@ -137,9 +214,15 @@
       "assertions": {
         "expected_cleaned_row_count": 3,
         "min_ambiguous_dates_resolved": 1,
-        "required_change_types": ["AMBIGUOUS_DATE_RESOLVED"],
+        "required_change_types": [
+          "AMBIGUOUS_DATE_RESOLVED"
+        ],
         "expected_cells": [
-          {"row_index": 1, "column_name": "DOB", "expected_value": "2005-03-04"}
+          {
+            "row_index": 1,
+            "column_name": "DOB",
+            "expected_value": "2005-03-04"
+          }
         ]
       }
     },
@@ -154,7 +237,10 @@
       "assertions": {
         "expected_cleaned_row_count": 2,
         "min_ambiguous_dates_resolved": 2,
-        "must_contain_substrings_in_csv": ["2026-04-03", "2026-06-05"]
+        "must_contain_substrings_in_csv": [
+          "2026-04-03",
+          "2026-06-05"
+        ]
       }
     },
     {
@@ -167,7 +253,12 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 4,
-        "must_contain_substrings_in_csv": ["Aman Gupta", "Amit Gupta", "Rohan Patel", "Sohan Patel"]
+        "must_contain_substrings_in_csv": [
+          "Aman Gupta",
+          "Amit Gupta",
+          "Rohan Patel",
+          "Sohan Patel"
+        ]
       }
     },
     {
@@ -181,7 +272,9 @@
       "assertions": {
         "expected_cleaned_row_count": 2,
         "min_blank_rows_removed": 3,
-        "required_change_types": ["BLANK_ROW_REMOVED"]
+        "required_change_types": [
+          "BLANK_ROW_REMOVED"
+        ]
       }
     },
     {
@@ -194,7 +287,10 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 2,
-        "must_contain_substrings_in_csv": ["+1-4155550199", "+91-9811223344"]
+        "must_contain_substrings_in_csv": [
+          "+1-4155550199",
+          "+91-9811223344"
+        ]
       }
     },
     {
@@ -202,13 +298,17 @@
       "category": "edge_case",
       "description": "Handles UTF-8 BOM, semicolon delimiter, and unseen header names dynamically.",
       "request": {
-        "raw_csv": "\ufeffLearner;Tel_No;Joined;Track\n  kiran  rao ;9876501234;03/04/2026;CSE\nKiraan Rao;+91 98765-01234;2026-04-03;CSE\n",
+        "raw_csv": "﻿Learner;Tel_No;Joined;Track\n  kiran  rao ;9876501234;03/04/2026;CSE\nKiraan Rao;+91 98765-01234;2026-04-03;CSE\n",
         "force_mock": false
       },
       "assertions": {
         "expected_cleaned_row_count": 1,
         "min_duplicates_removed": 1,
-        "must_contain_substrings_in_csv": ["+91-9876501234", "2026-04-03", "CSE"]
+        "must_contain_substrings_in_csv": [
+          "+91-9876501234",
+          "2026-04-03",
+          "CSE"
+        ]
       }
     },
     {
@@ -221,8 +321,12 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 1,
-        "required_change_types": ["INVALID_VALUE_FLAGGED"],
-        "must_contain_substrings_in_csv": ["31/02/2026"]
+        "required_change_types": [
+          "INVALID_VALUE_FLAGGED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "31/02/2026"
+        ]
       }
     },
     {
@@ -235,8 +339,13 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 2,
-        "required_change_types": ["INVALID_VALUE_FLAGGED"],
-        "must_contain_substrings_in_csv": ["98765", "not-a-phone"]
+        "required_change_types": [
+          "INVALID_VALUE_FLAGGED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "98765",
+          "not-a-phone"
+        ]
       }
     },
     {
@@ -250,9 +359,21 @@
       "assertions": {
         "expected_cleaned_row_count": 2,
         "expected_cells": [
-          {"row_index": 0, "column_name": "Location", "expected_value": "Block A, Room 12"},
-          {"row_index": 0, "column_name": "Mobile", "expected_value": "+91-9876543210"},
-          {"row_index": 1, "column_name": "Mobile", "expected_value": ""}
+          {
+            "row_index": 0,
+            "column_name": "Location",
+            "expected_value": "Block A, Room 12"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Mobile",
+            "expected_value": "+91-9876543210"
+          },
+          {
+            "row_index": 1,
+            "column_name": "Mobile",
+            "expected_value": ""
+          }
         ]
       }
     },
@@ -269,9 +390,16 @@
       },
       "assertions": {
         "expected_cleaned_row_count": 2,
-        "required_change_types": ["TWIST_RULE_APPLIED"],
-        "must_contain_substrings_in_csv": ["Computer Science"],
-        "must_not_contain_substrings_in_csv": ["Neha Singh", "98765,"]
+        "required_change_types": [
+          "TWIST_RULE_APPLIED"
+        ],
+        "must_contain_substrings_in_csv": [
+          "Computer Science"
+        ],
+        "must_not_contain_substrings_in_csv": [
+          "Neha Singh",
+          "98765,"
+        ]
       }
     },
     {
@@ -285,7 +413,9 @@
       "assertions": {
         "expected_cleaned_row_count": 0,
         "min_blank_rows_removed": 1,
-        "required_change_types": ["BLANK_ROW_REMOVED"]
+        "required_change_types": [
+          "BLANK_ROW_REMOVED"
+        ]
       }
     },
     {
@@ -299,10 +429,25 @@
       "assertions": {
         "expected_cleaned_row_count": 4,
         "min_ambiguous_dates_resolved": 1,
-        "must_contain_substrings_in_csv": ["+91-9876543210", "+91-9876543211", "2026-04-03", "2026-03-24", "Rohan Das", "Meera Nair"],
+        "must_contain_substrings_in_csv": [
+          "+91-9876543210",
+          "+91-9876543211",
+          "2026-04-03",
+          "2026-03-24",
+          "Rohan Das",
+          "Meera Nair"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Mobile", "expected_value": "+91-9876543210"},
-          {"row_index": 0, "column_name": "DOB", "expected_value": "2026-04-03"}
+          {
+            "row_index": 0,
+            "column_name": "Mobile",
+            "expected_value": "+91-9876543210"
+          },
+          {
+            "row_index": 0,
+            "column_name": "DOB",
+            "expected_value": "2026-04-03"
+          }
         ]
       }
     },
@@ -320,10 +465,51 @@
       "assertions": {
         "expected_cleaned_row_count": 1,
         "min_duplicates_removed": 1,
-        "required_change_types": ["NAME_SPELLING_CANONICALIZED", "DUPLICATE_ROW_REMOVED", "TWIST_RULE_APPLIED"],
+        "required_change_types": [
+          "NAME_SPELLING_CANONICALIZED",
+          "DUPLICATE_ROW_REMOVED",
+          "TWIST_RULE_APPLIED"
+        ],
         "expected_cells": [
-          {"row_index": 0, "column_name": "Roll_Number", "expected_value": "BT24ECE042"},
-          {"row_index": 0, "column_name": "Hostel", "expected_value": "GARGI"}
+          {
+            "row_index": 0,
+            "column_name": "Roll_Number",
+            "expected_value": "BT24ECE042"
+          },
+          {
+            "row_index": 0,
+            "column_name": "Hostel",
+            "expected_value": "GARGI"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "edge_10_student_id_column_not_name_cluster",
+      "category": "edge_case",
+      "description": "Student ID values (Stu-001..Stu-003) must stay distinct and never be merged as name spelling variants.",
+      "request": {
+        "raw_csv": "Student ID,Full Name,Email\nStu-001,Kavya Iyer,kavya@gmail.com\nStu-002,Arjun Nair,arjun@gmail.com\nStu-003,Simran Kaur,simran@gmail.com\n",
+        "force_mock": false
+      },
+      "assertions": {
+        "expected_cleaned_row_count": 3,
+        "must_contain_substrings_in_csv": [
+          "Stu-001",
+          "Stu-002",
+          "Stu-003"
+        ],
+        "expected_cells": [
+          {
+            "row_index": 1,
+            "column_name": "Student ID",
+            "expected_value": "Stu-002"
+          },
+          {
+            "row_index": 2,
+            "column_name": "Student ID",
+            "expected_value": "Stu-003"
+          }
         ]
       }
     }

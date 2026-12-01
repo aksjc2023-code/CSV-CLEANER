@@ -18,8 +18,8 @@ from typing import Any
 
 import yaml
 
-from src.config import SETTINGS, build_generation_config
-from src.schemas import (
+from backend.config import SETTINGS, build_generation_config
+from backend.schemas import (
     AmbiguityWarning,
     ChangeRecord,
     ChangeType,
@@ -444,7 +444,7 @@ def _classify_column(
     has_date_hint = _header_matches(h_lower, DATE_HEADER_HINTS)
     has_id_hint = _header_matches(h_lower, ID_HEADER_HINTS)
     has_non_person_hint = _header_matches(h_lower, NON_PERSON_NAME_HINTS)
-    has_person_hint = (not has_non_person_hint) and _header_matches(
+    has_person_hint = (not has_non_person_hint) and (not has_id_hint) and _header_matches(
         h_lower, PERSON_NAME_HEADER_HINTS
     )
 
